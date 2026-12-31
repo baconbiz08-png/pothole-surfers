@@ -1,0 +1,3750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="dashboard">
+<meta name="design-style" content="carbon">
+<title>POTHOLE SURFERS — Nationwide Automotive Enthusiast Community</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  color-scheme: dark;
+
+  /* 1. Carbon Dark Base + User-Requested Black / Charcoal / White / Subtle Red */
+  --background: #0e0e10;
+  --surface-container-low: #16161a;
+  --surface-container: #1d1d22;
+  --surface-container-high: #27272e;
+
+  --on-surface: #f4f4f6;
+  --on-surface-variant: #a8a8b3;
+
+  --outline: #52525c;
+  --outline-variant: #2c2c34;
+
+  /* Subtle Motorsport Red Accent */
+  --primary: #d92638;
+  --on-primary: #ffffff;
+  --primary-container: #3b1218;
+  --on-primary-container: #ffd6da;
+  --primary-text: #ff5c6c;
+  --secondary: #8f8f9c;
+  --tertiary: #2fb36a;
+  --error: #ff6b78;
+  --on-error: #1a0507;
+
+  --data-1: #d92638;
+  --data-2: #f4f4f6;
+  --data-3: #2fb36a;
+  --data-4: #e5a93c;
+  --data-context: #52525c;
+
+  --font-headline: 'IBM Plex Sans', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-label: 'IBM Plex Mono', monospace;
+
+  --rounded: 0.125rem;
+  --rounded-lg: 0.25rem;
+  --rounded-full: 0.75rem;
+
+  --shadow-1: 0 2px 8px rgb(0 0 0 / 0.45);
+  --shadow-2: 0 8px 24px rgb(0 0 0 / 0.6);
+  --rule: 1px solid var(--outline-variant);
+  --field-rule: 1px solid var(--outline);
+  --indicator: 2px solid var(--primary);
+
+  /* 3. Shared Foundation Tokens */
+  --positive: #2fb36a;
+  --warning: #e5a93c;
+  --focus: #ff5c6c;
+
+  --display-size: clamp(1.85rem, 1.4rem + 1.8vw, 2.75rem);
+  --headline-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.65rem);
+  --subhead-size: clamp(1.05rem, 1rem + 0.25vw, 1.2rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  /* Custom Studio & Crest Tokens */
+  --red-glow: color-mix(in srgb, var(--primary) 18%, transparent);
+  --positive-tint: color-mix(in srgb, var(--positive) 15%, transparent);
+  --warning-tint: color-mix(in srgb, var(--warning) 15%, transparent);
+  --checker-a: #16161a;
+  --checker-b: #1e1e24;
+}
+
+/* Base Reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Layout Shell */
+.site-header {
+  background: var(--surface-container-low);
+  border-bottom: var(--rule);
+  width: 100%;
+}
+.header-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: var(--space-sm) var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background: transparent;
+  border: 0;
+  padding: var(--space-xs) 0;
+  cursor: pointer;
+  text-align: left;
+  min-height: 44px;
+}
+.brand-wordmark {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--on-surface);
+  line-height: 1;
+}
+.brand-sub {
+  display: block;
+  font-family: var(--font-label);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  color: var(--primary-text);
+  margin-top: 2px;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+}
+.nav-link {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: var(--space-sm) 0.6rem;
+  min-height: 44px;
+  cursor: pointer;
+  transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.nav-link:hover { color: var(--on-surface); background: var(--surface-container); }
+.nav-link.is-active {
+  color: var(--on-surface);
+  border-bottom: var(--indicator);
+  font-weight: 600;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+.mobile-nav-toggle {
+  display: none;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  background: var(--surface-container);
+  border: var(--rule);
+  color: var(--on-surface);
+  cursor: pointer;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+}
+
+/* Main Container */
+.page-shell {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: var(--space-lg);
+  min-height: 75vh;
+}
+.page-shell * { min-width: 0; }
+
+/* Typography */
+.display-title {
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.section-title {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+}
+.subhead {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 600;
+  margin: 0;
+}
+.mono-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--on-surface-variant);
+}
+.prose-limit { max-width: 65ch; color: var(--on-surface-variant); }
+
+/* Carbon Layering & Rules */
+.layer {
+  background: var(--surface-container-low);
+  border: var(--rule);
+  border-radius: 0;
+  padding: var(--space-lg);
+}
+.layer-mid {
+  background: var(--surface-container);
+  border: var(--rule);
+  padding: var(--space-md);
+}
+.layer-high {
+  background: var(--surface-container-high);
+  padding: var(--space-md);
+}
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-md);
+  border-bottom: var(--rule);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+.key-tile {
+  background: var(--surface-container);
+  border-bottom: var(--indicator);
+  padding: var(--space-md);
+}
+.key-value {
+  font-family: var(--font-label);
+  font-size: 1.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  margin: var(--space-xs) 0;
+}
+
+/* Buttons (44px min touch target) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: 0 var(--space-lg);
+  border-radius: var(--rounded);
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--primary) 82%, var(--on-surface));
+}
+.btn-secondary {
+  background: var(--surface-container);
+  color: var(--on-surface);
+  border-color: var(--outline);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-container-high);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--on-surface-variant);
+  padding: 0 var(--space-md);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+.btn-sm { min-height: 44px; padding: 0 var(--space-md); font-size: 0.82rem; }
+.btn-danger {
+  background: transparent;
+  color: var(--error);
+  border-color: var(--error);
+}
+.btn-danger:hover:not(:disabled) {
+  background: var(--primary-container);
+}
+
+/* Tags & Badges */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 0.65rem;
+  border-radius: var(--rounded-full);
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+}
+.tag-red {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.tag-green {
+  background: var(--positive-tint);
+  color: var(--positive);
+}
+.tag-amber {
+  background: var(--warning-tint);
+  color: var(--warning);
+}
+
+/* Form Controls */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.field-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+}
+.field-input, .field-select, .field-textarea {
+  width: 100%;
+  background: var(--surface-container);
+  color: var(--on-surface);
+  border: 0;
+  border-bottom: var(--field-rule);
+  border-radius: var(--rounded) var(--rounded) 0 0;
+  padding: 0.6rem var(--space-md);
+  min-height: 44px;
+  font-size: 0.9375rem;
+}
+.field-select { padding-right: 2.2rem; }
+.field-textarea { min-height: 92px; resize: vertical; }
+.field-input:focus, .field-select:focus, .field-textarea:focus {
+  border-bottom-color: var(--primary);
+  background: var(--surface-container-high);
+}
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: end;
+}
+
+/* Grids */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+}
+.split-asymmetric {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+}
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+/* Cards */
+.build-card {
+  background: var(--surface-container-low);
+  border: var(--rule);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+.build-card:hover {
+  background: var(--surface-container);
+  transform: translateY(-2px);
+}
+.build-visual {
+  background: var(--background);
+  border-bottom: var(--rule);
+  padding: var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 165px;
+  position: relative;
+}
+.build-body {
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  flex: 1;
+}
+.build-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  border-top: var(--rule);
+  padding-top: var(--space-sm);
+  margin-top: auto;
+}
+
+/* Hero Banner */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--space-xl);
+  background: var(--surface-container-low);
+  border: var(--rule);
+  border-left: 4px solid var(--primary);
+  padding: var(--space-xl);
+  margin-bottom: var(--space-xl);
+  align-items: center;
+}
+.hero-stage {
+  background: var(--background);
+  border: var(--rule);
+  padding: var(--space-lg);
+}
+
+/* Pixel Car Creator Studio */
+.studio-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.pixel-stage-box {
+  background: repeating-conic-gradient(var(--checker-a) 0% 25%, var(--checker-b) 0% 50%) 50% / 20px 20px;
+  border: var(--rule);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+#pixel-canvas {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border: 1px solid var(--outline);
+  background: var(--background);
+}
+.studio-controls {
+  background: var(--surface-container-low);
+  border: var(--rule);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  max-height: 760px;
+  overflow-y: auto;
+}
+.swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.swatch-btn {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border: 2px solid var(--outline);
+  cursor: pointer;
+  padding: 0;
+  border-radius: var(--rounded);
+}
+.swatch-btn.is-selected {
+  border-color: var(--on-surface);
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+/* Tables */
+.data-table-wrap { overflow-x: auto; border: var(--rule); }
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.data-table th {
+  background: var(--surface-container-high);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-align: left;
+  padding: 0.7rem var(--space-md);
+  color: var(--on-surface-variant);
+}
+.data-table td {
+  padding: 0.7rem var(--space-md);
+  border-top: var(--rule);
+}
+.data-table tr:nth-child(even) td { background: var(--surface-container-low); }
+
+/* Notices & Inline Status */
+.notice-strip {
+  background: var(--surface-container);
+  border-left: 3px solid var(--primary);
+  padding: var(--space-md);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+.notice-warning { border-left-color: var(--warning); }
+.notice-positive { border-left-color: var(--positive); }
+.toast-banner {
+  position: fixed;
+  bottom: var(--space-lg);
+  right: var(--space-lg);
+  z-index: 90;
+  background: var(--surface-container-high);
+  border: 1px solid var(--outline);
+  border-left: 4px solid var(--primary);
+  padding: var(--space-md) var(--space-lg);
+  box-shadow: var(--shadow-2);
+  display: none;
+  align-items: center;
+  gap: var(--space-md);
+  max-width: 420px;
+}
+.toast-banner.is-visible { display: flex; }
+
+/* Modal Overlay (used strictly for Auth / Quick Preview) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 0.78);
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+}
+.modal-backdrop.is-open { display: flex; }
+.modal-panel {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-2);
+}
+
+/* Footer */
+.site-footer {
+  border-top: var(--rule);
+  background: var(--surface-container-low);
+  margin-top: var(--space-2xl);
+  padding: var(--space-xl) var(--space-lg);
+}
+.footer-grid {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-xl);
+}
+.footer-link-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-sm) 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.footer-link-btn {
+  background: transparent;
+  border: 0;
+  padding: 4px 0;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  text-align: left;
+  font-size: 0.9rem;
+}
+.footer-link-btn:hover { color: var(--on-surface); text-decoration: underline; }
+
+/* Stack Helpers */
+.stack-sm { display: flex; flex-direction: column; gap: var(--space-sm); }
+.stack-md { display: flex; flex-direction: column; gap: var(--space-md); }
+.stack-lg { display: flex; flex-direction: column; gap: var(--space-lg); }
+.row-wrap { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
+
+@media (max-width: 960px) {
+  .hero-grid, .studio-layout, .two-col, .split-asymmetric {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .page-shell { padding: var(--space-md); }
+  .mobile-nav-toggle { display: inline-flex; }
+  .nav-links { display: none; width: 100%; flex-direction: column; align-items: stretch; border-top: var(--rule); padding-top: var(--space-sm); }
+  .nav-links.is-open { display: flex; }
+  .hero-grid { padding: var(--space-md); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <button type="button" class="brand-btn" onclick="navigateTo('home')">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <rect x="1" y="1" width="34" height="34" fill="#16161a" stroke="#d92638" stroke-width="2"/>
+        <path d="M6 23 L11 15 L23 15 L30 20 L30 24 L6 24 Z" fill="#f4f4f6"/>
+        <rect x="12" y="17" width="8" height="3" fill="#16161a"/>
+        <circle cx="12" cy="24" r="3.5" fill="#0e0e10" stroke="#d92638" stroke-width="1.8"/>
+        <circle cx="25" cy="24" r="3.5" fill="#0e0e10" stroke="#d92638" stroke-width="1.8"/>
+      </svg>
+      <span>
+        <span class="brand-wordmark">POTHOLE SURFERS</span>
+        <span class="brand-sub">Nationwide Automotive Enthusiast Community</span>
+      </span>
+    </button>
+
+    <button type="button" class="mobile-nav-toggle" id="mobile-nav-btn" onclick="toggleMobileNav()">
+      <i data-lucide="menu" aria-hidden="true"></i> Menu
+    </button>
+
+    <nav class="nav-links" id="main-nav" aria-label="Primary navigation">
+      <button type="button" class="nav-link" data-page="home" onclick="navigateTo('home')">Home</button>
+      <button type="button" class="nav-link" data-page="community" onclick="navigateTo('community')">Community</button>
+      <button type="button" class="nav-link" data-page="featured" onclick="navigateTo('featured')">Featured Builds</button>
+      <button type="button" class="nav-link" data-page="pixel" onclick="navigateTo('pixel')">Pixel Car Creator</button>
+      <button type="button" class="nav-link" data-page="competitions" onclick="navigateTo('competitions')">Competitions</button>
+      <button type="button" class="nav-link" data-page="membership" onclick="navigateTo('membership')">Membership</button>
+      <button type="button" class="nav-link" data-page="partners" onclick="navigateTo('partners')">Partner Discounts</button>
+      <button type="button" class="nav-link" data-page="shop" onclick="navigateTo('shop')">Shop</button>
+      <button type="button" class="nav-link" data-page="dashboard" onclick="getCurrentUser() ? navigateTo('dashboard') : openAuthModal('register')">My Profile</button>
+      <button type="button" class="nav-link" data-page="about" onclick="navigateTo('about')">About</button>
+      <button type="button" class="nav-link" data-page="contact" onclick="navigateTo('contact')">Contact</button>
+    </nav>
+
+    <div class="header-actions" id="header-account-area"></div>
+  </div>
+</header>
+
+<main class="page-shell" id="app-main"></main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="stack-sm">
+      <div class="brand-wordmark">POTHOLE SURFERS</div>
+      <p class="prose-limit" style="margin:0;font-size:0.88rem;">
+        Nationwide automotive enthusiast platform welcoming daily drivers, budget builds, track weapons, off-road rigs, and pixel artists.
+      </p>
+      <span class="mono-label">EST. 2026 · GRASSROOTS MOTORSPORT CULTURE</span>
+    </div>
+    <div>
+      <div class="mono-label">Platform</div>
+      <ul class="footer-link-list">
+        <li><button type="button" class="footer-link-btn" onclick="navigateTo('home')">Home</button></li>
+        <li><button type="button" class="footer-link-btn" onclick="navigateTo('community')">Community Garage</button></li>
+        <li><button type="button" class="footer-link-btn" onclick="navigateTo('featured')">Featured Builds</button></li>
+        <li><button type="button" class="footer-link-btn" onclick="navigateTo('pixel')">Build Your Pixel Ride</button></li>
+        <li><button type="button" class="footer-link-btn" onclick="navigateTo('competitions')">Car Competitions</button></li>
+      </ul>
+    </div>
+    <div>
+      <div class="mono-label">Club &amp; Commerce</div>
+      <ul class="footer-link-list">
+        <li><button type="button" class="footer-link-btn" onclick="navigateTo('membership')">Membership Tiers</button></li>
+        <li><button type="button" class="footer-link-btn" onclick="navigateTo('partners')">Partner Discounts</button></li>
+        <li><button type="button" class="footer-link-btn" onclick="navigateTo('shop')">Merchandise Shop</button></li>
+        <li><button type="button" class="footer-link-btn" onclick="navigateTo('about')">About Pothole Surfers</button></li>
+        <li><button type="button" class="footer-link-btn" onclick="navigateTo('contact')">Contact &amp; Support</button></li>
+      </ul>
+    </div>
+    <div class="stack-sm">
+      <div class="mono-label">Community Channels</div>
+      <p style="margin:0;font-size:0.88rem;color:var(--on-surface-variant);">
+        Instagram: @potholesurfers.club<br>
+        YouTube: Pothole Surfers Garage<br>
+        Discord: Pothole Surfers Paddock<br>
+        Email: garage@potholesurfers.example.com
+      </p>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="navigateTo('admin')">Admin Console</button>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+  <div class="modal-panel stack-md">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:var(--rule);padding-bottom:var(--space-sm);">
+      <h2 class="section-title" id="auth-modal-title">Member Access</h2>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="closeAuthModal()">Close</button>
+    </div>
+    <div class="row-wrap">
+      <button type="button" class="btn btn-secondary btn-sm" id="tab-login-btn" onclick="switchAuthMode('login')">Sign In</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="tab-register-btn" onclick="switchAuthMode('register')">Create Account</button>
+    </div>
+    <div id="auth-form-container"></div>
+  </div>
+</div>
+
+<div class="toast-banner" id="toast-banner" role="status" aria-live="polite">
+  <span id="toast-text" style="font-size:0.9rem;"></span>
+  <button type="button" class="btn btn-ghost btn-sm" onclick="hideToast()">Dismiss</button>
+</div>
+
+<api-shim></api-shim>
+<script>
+// =========================================================================
+// POTHOLE SURFERS — State, Domain Data & Persistent Application Engine
+// =========================================================================
+
+const VEHICLE_TEMPLATES = [
+  { id: `wrx`, name: `Subaru WRX / STI`, body: `sedan_rally`, hoodScoop: true, defaultColor: `#1f4fa3` },
+  { id: `silvia`, name: `Nissan Silvia`, body: `coupe_sleek`, hoodScoop: false, defaultColor: `#d92638` },
+  { id: `skyline`, name: `Nissan Skyline`, body: `coupe_boxy`, hoodScoop: false, defaultColor: `#263c7a` },
+  { id: `gtr`, name: `Nissan GT-R`, body: `super_coupe`, hoodScoop: false, defaultColor: `#8e939e` },
+  { id: `supra`, name: `Toyota Supra`, body: `fastback`, hoodScoop: false, defaultColor: `#e5e5ea` },
+  { id: `ae86`, name: `Toyota AE86`, body: `hatch_wedge`, hoodScoop: false, defaultColor: `#f0f0f3` },
+  { id: `rx7`, name: `Mazda RX-7`, body: `coupe_sleek`, hoodScoop: false, defaultColor: `#d4af2a` },
+  { id: `miata`, name: `Mazda Miata`, body: `roadster`, hoodScoop: false, defaultColor: `#c92a2a` },
+  { id: `civic`, name: `Honda Civic`, body: `hatch_compact`, hoodScoop: false, defaultColor: `#e8b931` },
+  { id: `evo`, name: `Mitsubishi Lancer Evolution`, body: `sedan_rally`, hoodScoop: true, defaultColor: `#f4f4f6` },
+  { id: `tacoma`, name: `Toyota Tacoma`, body: `truck`, hoodScoop: false, defaultColor: `#5e6e58` },
+  { id: `mustang`, name: `Ford Mustang`, body: `muscle`, hoodScoop: true, defaultColor: `#1c3f6e` },
+  { id: `camaro`, name: `Chevrolet Camaro`, body: `muscle`, hoodScoop: false, defaultColor: `#d96b1c` },
+  { id: `bmw_e36`, name: `BMW E30 / E36`, body: `coupe_boxy`, hoodScoop: false, defaultColor: `#1e6b4a` },
+  { id: `golf`, name: `Volkswagen Golf`, body: `hatch_compact`, hoodScoop: false, defaultColor: `#2b59c3` },
+  { id: `porsche_911`, name: `Porsche 911`, body: `rear_engine`, hoodScoop: false, defaultColor: `#9ca3af` }
+];
+
+const PIXEL_COLORS = [
+  `#d92638`, `#f4f4f6`, `#1d1d22`, `#52525c`, `#1f4fa3`,
+  `#e5a93c`, `#2fb36a`, `#d96b1c`, `#6e44ab`, `#5e6e58`, `#0e8aa8`, `#8c1c28`
+];
+
+const WHEEL_STYLES = [
+  { id: `5spoke`, name: `5-Spoke Forged` },
+  { id: `6spoke`, name: `6-Spoke Track` },
+  { id: `mesh`, name: `BBS-Style Mesh` },
+  { id: `aero`, name: `Turbofan Aero` },
+  { id: `beadlock`, name: `Off-Road Beadlock` }
+];
+
+const WHEEL_COLORS = [`#d4d4dc`, `#18181b`, `#c49a45`, `#d92638`, `#f4f4f6`];
+
+const PIXEL_BACKGROUNDS = [
+  { id: `garage`, name: `Midnight Garage` },
+  { id: `canyon`, name: `Canyon Dusk` },
+  { id: `pitlane`, name: `Track Pit Lane` },
+  { id: `touge`, name: `Mountain Touge` },
+  { id: `dynobay`, name: `Dyno Telemetry Bay` }
+];
+
+const MEMBERSHIP_TIERS = [
+  {
+    id: `free`,
+    name: `FREE COMMUNITY`,
+    price: `$0`,
+    cadence: `Forever Free`,
+    badge: `Community Driver`,
+    perks: [
+      `Create a driver profile and garage`,
+      `Upload unlimited vehicle builds and mod lists`,
+      `Browse, like, save, and comment on builds`,
+      `Participate in free-entry car competitions`,
+      `Full access to Build Your Pixel Ride creator`
+    ]
+  },
+  {
+    id: `premium`,
+    name: `SURFER PREMIUM`,
+    price: `$9.99/month`,
+    cadence: `Monthly Subscription`,
+    badge: `Surfer Premium`,
+    perks: [
+      `Premium member badge across builds and comments`,
+      `Access to exclusive partner discount codes once onboarded`,
+      `Extended profile banner & garage telemetry layout`,
+      `Priority featured build review queue`,
+      `Special monthly community build breakdowns`
+    ]
+  },
+  {
+    id: `founding`,
+    name: `FOUNDING MEMBER`,
+    price: `$49.99 one-time`,
+    cadence: `Lifetime Early Supporter`,
+    badge: `Founding Member`,
+    perks: [
+      `Permanent Founding Member badge & profile designation`,
+      `Founding supporter decal + numbered club patch pack (fulfilled after shop inventory launch)`,
+      `Recognition on the Founding Drivers roster`,
+      `All Surfer Premium community privileges included`,
+      `Direct input on upcoming competition categories`
+    ]
+  }
+];
+
+const DEFAULT_PARTNERS = [
+  {
+    id: `p1`,
+    name: `Partner Slot — Performance Parts`,
+    category: `Automotive Parts`,
+    description: `Reserved directory listing for coilovers, intake systems, and brake upgrades. Ready for verified partner onboarding.`,
+    discountInfo: `Pending Partner Agreement`,
+    code: `NOT YET ACTIVE`,
+    website: `partner-onboarding.example.com`,
+    premiumOnly: true
+  },
+  {
+    id: `p2`,
+    name: `Partner Slot — Tire & Wheel`,
+    category: `Tire and Wheel`,
+    description: `Reserved directory listing for forged wheels, street-track tires, and alignment shops nationwide.`,
+    discountInfo: `Pending Partner Agreement`,
+    code: `NOT YET ACTIVE`,
+    website: `partner-onboarding.example.com`,
+    premiumOnly: false
+  },
+  {
+    id: `p3`,
+    name: `Partner Slot — Tuning & Dyno`,
+    category: `Performance Shop`,
+    description: `Reserved directory listing for ECU calibration, dyno pulls, and corner-balancing services.`,
+    discountInfo: `Pending Partner Agreement`,
+    code: `NOT YET ACTIVE`,
+    website: `partner-onboarding.example.com`,
+    premiumOnly: true
+  },
+  {
+    id: `p4`,
+    name: `Partner Slot — Surface & Ceramic Care`,
+    category: `Detailing`,
+    description: `Reserved directory listing for ceramic coatings, wash kits, and track-bug cleaners.`,
+    discountInfo: `Pending Partner Agreement`,
+    code: `NOT YET ACTIVE`,
+    website: `partner-onboarding.example.com`,
+    premiumOnly: false
+  },
+  {
+    id: `p5`,
+    name: `Partner Slot — Motorsport Apparel`,
+    category: `Apparel`,
+    description: `Reserved directory listing for driving gloves, pit jackets, and enthusiast gear.`,
+    discountInfo: `Pending Partner Agreement`,
+    code: `NOT YET ACTIVE`,
+    website: `partner-onboarding.example.com`,
+    premiumOnly: false
+  },
+  {
+    id: `p6`,
+    name: `Partner Slot — Garage Tools & Recovery`,
+    category: `Accessories and Equipment`,
+    description: `Reserved directory listing for low-profile jacks, torque wrenches, and overland recovery boards.`,
+    discountInfo: `Pending Partner Agreement`,
+    code: `NOT YET ACTIVE`,
+    website: `partner-onboarding.example.com`,
+    premiumOnly: true
+  }
+];
+
+const DEFAULT_SHOP_ITEMS = [
+  { id: `s1`, name: `Pothole Surfers Heavyweight Pit Hoodie`, category: `Hoodies`, price: `$64.00`, status: `Placeholder — Inventory Pending` },
+  { id: `s2`, name: `Built For The Love Of Cars Tee`, category: `T-Shirts`, price: `$32.00`, status: `Placeholder — Inventory Pending` },
+  { id: `s3`, name: `Paddock Mesh Snapback`, category: `Hats`, price: `$28.00`, status: `Placeholder — Inventory Pending` },
+  { id: `s4`, name: `16-Bit Pixel Ride Die-Cut Sticker Pack`, category: `Stickers`, price: `$12.00`, status: `Placeholder — Inventory Pending` },
+  { id: `s5`, name: `Windshield Club Vinyl Decal (24")`, category: `Vinyl Decals`, price: `$18.00`, status: `Placeholder — Inventory Pending` },
+  { id: `s6`, name: `Garage Wall Banner (3x5 ft)`, category: `Banners`, price: `$42.00`, status: `Placeholder — Inventory Pending` },
+  { id: `s7`, name: `Anodized Tow Strap Keytag`, category: `Accessories`, price: `$14.00`, status: `Placeholder — Inventory Pending` }
+];
+
+function createDefaultState() {
+  return {
+    currentPage: `home`,
+    selectedVehicleId: null,
+    currentUserId: `u_member`,
+    homepageConfig: {
+      headline: `BUILT FOR THE LOVE OF CARS.`,
+      subtitle: `One community. Every build. No limits.`,
+      announcement: `Spring Grassroots Showcase is open for free-entry submissions — build your Pixel Ride or log your garage today.`
+    },
+    users: [
+      {
+        id: `u_member`,
+        username: `ApexRunner86`,
+        email: `alex@potholesurfers.example.com`,
+        role: `member`,
+        tier: `founding`,
+        bio: `Weekend autocross driver wrenching on a 1995 coupe in a two-car garage. Daily driver by week, cone chaser by Sunday.`,
+        location: `Denver, CO`,
+        avatarColor: `#d92638`,
+        avatarBadge: `Helmet`,
+        status: `active`
+      },
+      {
+        id: `u_track`,
+        username: `BoostedTaco`,
+        email: `maya@potholesurfers.example.com`,
+        role: `member`,
+        tier: `premium`,
+        bio: `Trail-ready overland Tacoma & budget Miata track rat. Enthusiast since age 12.`,
+        location: `Portland, OR`,
+        avatarColor: `#2fb36a`,
+        avatarBadge: `Wrench`,
+        status: `active`
+      },
+      {
+        id: `u_admin`,
+        username: `ClubSteward`,
+        email: `admin@potholesurfers.example.com`,
+        role: `admin`,
+        tier: `founding`,
+        bio: `Pothole Surfers platform steward and community moderator.`,
+        location: `Detroit, MI`,
+        avatarColor: `#e5a93c`,
+        avatarBadge: `Flag`,
+        status: `active`
+      }
+    ],
+    vehicles: [
+      {
+        id: `v1`,
+        ownerId: `u_member`,
+        year: 1998,
+        make: `Nissan`,
+        model: `Silvia S14 Kouki`,
+        category: `Street / Drift`,
+        hp: 340,
+        bodyStyle: `coupe_sleek`,
+        color: `#d92638`,
+        mods: [`SR20DET GT2871R turbo`, `Fortune Auto 500 coilovers`, `2-way LSD`, `Nismo front lip & side skirts`, `17x9 Forged 6-spoke wheels`],
+        description: `Built over four winters with street reliability first. Tuned conservatively at 16 psi for crisp response on canyon roads and grassroots skidpad days.`,
+        featured: true,
+        featuredRequested: true,
+        likes: [`u_track`, `u_admin`],
+        saves: [`u_track`],
+        comments: [
+          { id: `c1`, userId: `u_track`, text: `Cleanest Kouki stance in the club. How do the Fortune 500s handle rough pavement?`, createdAt: `2026-12-28` }
+        ]
+      },
+      {
+        id: `v2`,
+        ownerId: `u_track`,
+        year: 2021,
+        make: `Toyota`,
+        model: `Tacoma TRD Off-Road`,
+        category: `Off-Road`,
+        hp: 278,
+        bodyStyle: `truck`,
+        color: `#5e6e58`,
+        mods: [`Bilstein 6112/5160 suspension lift`, `33-inch all-terrain tires`, `Steel skid plates`, `Modular roof rack & recovery boards`],
+        description: `Built to handle washboard fire roads and mountain passes without sacrificing daily commute comfort.`,
+        featured: true,
+        featuredRequested: true,
+        likes: [`u_member`],
+        saves: [],
+        comments: []
+      },
+      {
+        id: `v3`,
+        ownerId: `u_member`,
+        year: 2004,
+        make: `Subaru`,
+        model: `WRX STI`,
+        category: `Rally / Track`,
+        hp: 365,
+        bodyStyle: `sedan_rally`,
+        color: `#1f4fa3`,
+        mods: [`Equal-length headers`, `3-port boost solenoid & protune`, `Brembo 4-pot track pads`, `18-inch rally gold wheels`, `Carbon rear wing`],
+        description: `All-weather daily and winter rallycross contender. Pothole-tested suspension setup with tall-sidewall tires.`,
+        featured: true,
+        featuredRequested: true,
+        likes: [`u_track`, `u_admin`],
+        saves: [`u_admin`],
+        comments: []
+      },
+      {
+        id: `v4`,
+        ownerId: `u_admin`,
+        year: 1991,
+        make: `BMW`,
+        model: `325is E30`,
+        category: `Budget / Classic`,
+        hp: 185,
+        bodyStyle: `coupe_boxy`,
+        color: `#f4f4f6`,
+        mods: [`M20 refresh + chip`, `Bilstein B8 shocks & H&R springs`, `15-inch BBS weave wheels`, `Short-shift linkage`],
+        description: `Proof you do not need 600 horsepower to grin on every downshift. Maintained with OEM+ parts on a sensible budget.`,
+        featured: false,
+        featuredRequested: true,
+        likes: [`u_member`],
+        saves: [`u_member`],
+        comments: []
+      }
+    ],
+    pixelGarages: [
+      {
+        id: `px1`,
+        ownerId: `u_member`,
+        vehicleName: `Midnight Touge AE86`,
+        templateId: `ae86`,
+        bodyColor: `#f4f4f6`,
+        wheelStyle: `mesh`,
+        wheelColor: `#18181b`,
+        wheelSize: `15`,
+        suspension: `lowered`,
+        spoiler: `ducktail`,
+        bodyKit: `street`,
+        stripe: `side`,
+        decal: `number`,
+        tint: `light`,
+        lights: `yellow`,
+        exhaust: `single`,
+        roofRack: `none`,
+        background: `touge`,
+        plateText: `TOUGE86`,
+        likes: [`u_track`]
+      },
+      {
+        id: `px2`,
+        ownerId: `u_track`,
+        vehicleName: `Trail Boss Taco`,
+        templateId: `tacoma`,
+        bodyColor: `#5e6e58`,
+        wheelStyle: `beadlock`,
+        wheelColor: `#18181b`,
+        wheelSize: `17`,
+        suspension: `lifted`,
+        spoiler: `none`,
+        bodyKit: `rally`,
+        stripe: `none`,
+        decal: `topo`,
+        tint: `dark`,
+        lights: `led`,
+        exhaust: `single`,
+        roofRack: `lightbar`,
+        background: `canyon`,
+        plateText: `OVERLND`,
+        likes: [`u_member`]
+      }
+    ],
+    competitions: [
+      {
+        id: `comp_spring`,
+        title: `2026 Grassroots Garage Showcase`,
+        category: `Daily Driver & Street`,
+        status: `Open for Free Entry`,
+        rules: `Free entry for all registered members. One build per category. Community members cast 1 vote per category. No entry fees or cash prizes — winner receives featured homepage spotlight & digital club badge.`,
+        entries: [
+          { vehicleId: `v1`, votes: [`u_track`, `u_admin`] },
+          { vehicleId: `v4`, votes: [`u_member`] }
+        ],
+        winnerNote: `Voting closes end of month`
+      },
+      {
+        id: `comp_offroad`,
+        title: `All-Terrain & Overland Rig Check`,
+        category: `Off-Road & Overland`,
+        status: `Open for Free Entry`,
+        rules: `Open to trucks, 4x4s, and lifted rally builds. Functional trail setups judged by community votes.`,
+        entries: [
+          { vehicleId: `v2`, votes: [`u_member`, `u_admin`] },
+          { vehicleId: `v3`, votes: [] }
+        ],
+        winnerNote: `Free-entry community showcase`
+      },
+      {
+        id: `comp_past`,
+        title: `Winter 2025 Budget & Project Archive`,
+        category: `Past Winner Gallery`,
+        status: `Completed`,
+        rules: `Past seasonal free showcase honoring grassroots wrenching.`,
+        entries: [
+          { vehicleId: `v3`, votes: [`u_member`, `u_track`, `u_admin`] }
+        ],
+        winnerNote: `Winner: ApexRunner86 — 2004 Subaru WRX STI (Digital Club Spotlight)`
+      }
+    ],
+    partners: DEFAULT_PARTNERS,
+    shopItems: DEFAULT_SHOP_ITEMS,
+    cart: [],
+    contactSubmissions: []
+  };
+}
+
+let appState = createDefaultState();
+
+// Pixel Editor Live Working Config + Undo Stack
+let pixelConfig = {
+  vehicleName: `Club Spec S14`,
+  templateId: `silvia`,
+  bodyColor: `#d92638`,
+  wheelStyle: `6spoke`,
+  wheelColor: `#d4d4dc`,
+  wheelSize: `17`,
+  suspension: `lowered`,
+  spoiler: `gt`,
+  bodyKit: `widebody`,
+  stripe: `none`,
+  decal: `number`,
+  tint: `dark`,
+  lights: `oem`,
+  exhaust: `blast`,
+  roofRack: `none`,
+  background: `garage`,
+  plateText: `POTHOLE`
+};
+let pixelUndoStack = [];
+let editingVehicleId = null;
+let authMode = `login`;
+let communityFilter = { query: ``, category: `All` };
+let partnerCategoryFilter = `All`;
+let shopCategoryFilter = `All`;
+let compSelectedId = `comp_spring`;
+
+// Session-only local media preview URLs (ObjectURLs kept out of persisted appState)
+const sessionMediaPreviews = { avatars: {}, vehicles: {} };
+
+function handleSessionPhotoSelect(kind, targetId, inputEl) {
+  if (!inputEl || !inputEl.files || !inputEl.files[0]) return;
+  const file = inputEl.files[0];
+  if (!file.type.startsWith(`image/`)) {
+    showToast(`Please select an image file (JPG, PNG, or WebP).`);
+    return;
+  }
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    const k = Math.min(1, 600 / Math.max(img.width, img.height));
+    const c = document.createElement(`canvas`);
+    c.width = img.width * k; c.height = img.height * k;
+    c.getContext(`2d`).drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(url);
+    sessionMediaPreviews[kind === `avatar` ? `avatars` : `vehicles`][targetId] = c.toDataURL(`image/jpeg`, 0.8);
+    appState.media = sessionMediaPreviews;
+    renderAll();
+    showToast(`Photo saved on this device.`);
+  };
+  img.onerror = () => showToast(`That photo could not be opened. Try a JPG or PNG.`);
+  img.src = url;
+}
+
+// Persistence Helpers
+async function persistState() {
+  try {
+    localStorage.setItem(`potholeSurfersState`, JSON.stringify(appState));
+  } catch (e) {
+    // Storage blocked or full: the site still works, but changes are not kept
+  }
+}
+
+function getCurrentUser() {
+  if (!appState.currentUserId) return null;
+  return appState.users.find(u => u.id === appState.currentUserId) || null;
+}
+
+function getUserById(id) {
+  return appState.users.find(u => u.id === id) || { username: `Member`, tier: `free`, avatarColor: `#52525c` };
+}
+
+function showToast(msg) {
+  const el = document.getElementById(`toast-banner`);
+  const txt = document.getElementById(`toast-text`);
+  if (!el || !txt) return;
+  txt.textContent = msg;
+  el.classList.add(`is-visible`);
+}
+
+function hideToast() {
+  const el = document.getElementById(`toast-banner`);
+  if (el) el.classList.remove(`is-visible`);
+}
+
+function escapeHtml(str) {
+  return String(str || ``)
+    .replace(/&/g, `&amp;`)
+    .replace(/</g, `&lt;`)
+    .replace(/>/g, `&gt;`)
+    .replace(/"/g, `&quot;`)
+    .replace(/'/g, `&#39;`);
+}
+
+function tierBadgeHtml(tier) {
+  if (tier === `founding`) return `<span class="tag tag-amber">Founding Member</span>`;
+  if (tier === `premium`) return `<span class="tag tag-red">Surfer Premium</span>`;
+  return `<span class="tag">Free Community</span>`;
+}
+
+// =========================================================================
+// SVG Vehicle Vector Illustration (For Garage Cards & Hero)
+// =========================================================================
+function renderVehicleSvg(bodyStyle, color, labelText) {
+  const c = color || `#d92638`;
+  let roofPath = `M 66 78 L 106 50 L 182 50 L 222 76`;
+  let bodyPath = `M 32 82 L 66 78 L 106 50 L 182 50 L 222 76 L 268 82 L 274 106 L 28 106 Z`;
+  let wing = `<path d="M 38 78 L 44 62 L 62 62 L 56 78" fill="none" stroke="#f4f4f6" stroke-width="2.5"/>`;
+
+  if (bodyStyle === `truck`) {
+    bodyPath = `M 32 76 L 138 76 L 146 46 L 204 46 L 226 72 L 270 78 L 272 104 L 28 104 Z`;
+    roofPath = `M 146 46 L 204 46 L 222 72`;
+    wing = `<rect x="148" y="40" width="52" height="5" fill="#a8a8b3"/>`;
+  } else if (bodyStyle === `hatch_compact` || bodyStyle === `hatch_wedge`) {
+    bodyPath = `M 42 82 L 58 50 L 172 50 L 216 74 L 266 82 L 270 106 L 36 106 Z`;
+    wing = `<path d="M 52 52 L 40 46 L 62 46" fill="none" stroke="#f4f4f6" stroke-width="3"/>`;
+  } else if (bodyStyle === `roadster`) {
+    bodyPath = `M 36 84 L 90 80 L 122 56 L 148 56 L 170 78 L 264 82 L 270 106 L 30 106 Z`;
+    wing = ``;
+  } else if (bodyStyle === `rear_engine`) {
+    bodyPath = `M 34 84 L 74 68 L 122 48 L 180 50 L 224 76 L 268 84 L 272 106 L 30 106 Z`;
+    wing = `<path d="M 42 74 L 62 62 L 66 72" fill="#f4f4f6"/>`;
+  }
+
+  return `
+    <svg viewBox="0 0 300 135" width="100%" style="max-width:300px;height:auto;" aria-hidden="true">
+      <rect x="0" y="114" width="300" height="2" fill="#2c2c34"/>
+      <text x="10" y="20" fill="#a8a8b3" font-family="IBM Plex Mono, monospace" font-size="10">${escapeHtml(labelText || ``)}</text>
+      ${wing}
+      <path d="${bodyPath}" fill="${c}" stroke="#f4f4f6" stroke-width="1.5"/>
+      <path d="${roofPath}" fill="#141418" opacity="0.72"/>
+      <rect x="258" y="84" width="12" height="6" fill="#f4f4f6"/>
+      <rect x="30" y="86" width="10" height="6" fill="#ff5c6c"/>
+      <circle cx="82" cy="106" r="17" fill="#0e0e10" stroke="#a8a8b3" stroke-width="3"/>
+      <circle cx="82" cy="106" r="9" fill="#27272e" stroke="#f4f4f6" stroke-width="1.5"/>
+      <circle cx="222" cy="106" r="17" fill="#0e0e10" stroke="#a8a8b3" stroke-width="3"/>
+      <circle cx="222" cy="106" r="9" fill="#27272e" stroke="#f4f4f6" stroke-width="1.5"/>
+    </svg>
+  `;
+}
+
+// =========================================================================
+// 16-BIT PIXEL CAR ENGINE (Original Procedural Pixel-Art Renderer)
+// =========================================================================
+// Detailed WRX sprite (236 x 76 pixels, facing right)
+function makeWrxSprite(color) {
+  const c = document.createElement(`canvas`); c.width = 236; c.height = 76;
+  const x = c.getContext(`2d`);
+  function poly(pts, fill) {
+    x.beginPath();
+    pts.split(` `).forEach((p, i) => { const [a, b] = p.split(`,`).map(Number); i ? x.lineTo(a, b) : x.moveTo(a, b); });
+    x.closePath(); x.fillStyle = fill; x.fill();
+  }
+  const box = (a, b, w, h, f) => { x.fillStyle = f; x.fillRect(a, b, w, h); };
+  const lite = `rgba(255,255,255,0.22)`, dark = `rgba(0,0,0,0.28)`, ink = `#0b0b10`;
+  // outline, then paint
+  poly(`2,62 3,40 8,36 9,27 30,23 50,6 70,1 128,1 146,5 172,24 180,24 184,21 196,21 200,26 222,30 232,39 235,52 232,64 214,68 30,68`, ink);
+  poly(`4,61 5,41 10,37 11,29 31,25 51,8 71,3 127,3 145,7 171,26 198,28 221,32 230,40 233,52 230,62 213,66 31,66`, color);
+  poly(`11,29 31,25 170,26 221,32 228,37 150,33 12,33`, lite);       // shoulder highlight
+  poly(`4,52 233,52 230,62 213,66 31,66 4,61`, dark);                  // lower shade
+  box(40, 54, 170, 1, lite);
+  // glass
+  poly(`37,26 54,10 72,5 126,5 143,9 167,26`, ink);
+  poly(`44,24 57,11 73,7 101,7 103,24`, `#1b2130`);
+  poly(`108,7 126,7 141,11 160,24 109,24`, `#1b2130`);
+  poly(`60,11 72,8 62,23 52,23`, `rgba(255,255,255,0.10)`);
+  poly(`124,8 136,10 124,23 114,23`, `rgba(255,255,255,0.10)`);
+  // doors, handles, mirror
+  [[52, 28], [106, 26], [160, 30]].forEach(([a, b]) => { box(a, b, 1, 62 - b, ink); box(a + 1, b, 1, 62 - b, lite); });
+  [[60, 34], [113, 34]].forEach(([a, b]) => { box(a, b, 11, 3, ink); box(a + 1, b, 9, 1, lite); });
+  poly(`150,18 160,19 163,27 151,27`, ink); poly(`151,19 159,20 161,25 152,25`, color); box(152, 20, 6, 1, lite);
+  // hood scoop, lights, marker
+  poly(`178,27 184,22 196,22 197,27`, color); box(193, 23, 3, 4, ink);
+  poly(`215,32 225,34 231,42 219,41`, ink); poly(`217,33 224,35 229,40 220,39`, `#e8eef7`); box(218, 38, 4, 2, `#f59e0b`);
+  poly(`4,39 17,38 18,48 4,49`, ink); box(5, 40, 12, 4, `#ff3b4e`); box(5, 44, 12, 4, `#9f1223`); box(6, 41, 5, 1, `#ffc2c8`);
+  box(168, 40, 5, 2, `#f59e0b`);
+  // bumpers, skirt, exhaust
+  box(218, 55, 14, 6, ink); box(222, 57, 6, 2, `#4b5563`); box(64, 63, 108, 3, ink);
+  box(5, 55, 14, 1, ink); box(2, 62, 14, 4, `#cbd5e1`); box(2, 64, 4, 2, ink);
+  // snap soft edges to hard pixels
+  const d = x.getImageData(0, 0, 236, 76);
+  for (let i = 3; i < d.data.length; i += 4) d.data[i] = d.data[i] > 110 ? 255 : 0;
+  x.putImageData(d, 0, 0);
+  return c;
+}
+
+// Fine-spoked wheel drawn one pixel at a time
+function drawFineWheel(g, cx, cy, r, color, spokes) {
+  for (let dy = -r; dy <= r; dy += 0.5) for (let dx = -r; dx <= r; dx += 0.5) {
+    const d = Math.hypot(dx, dy) / r;
+    if (d > 1) continue;
+    const a = (Math.atan2(dy, dx) / (Math.PI * 2) + 1) * spokes;
+    let f = `#101014`;
+    if (d < 0.14) f = `#3f3f46`;
+    else if (d < 0.22) f = color;
+    else if (d < 0.6) f = Math.abs(a % 1 - 0.5) < 0.22 ? color : `#26262c`;
+    else if (d < 0.7) f = color;
+    else if (d > 0.9) f = `#050507`;
+    g.fillStyle = f; g.fillRect(cx + dx, cy + dy, 0.5, 0.5);
+  }
+}
+
+function renderPixelCarOnCanvas(canvas, cfg) {
+  if (!canvas) return;
+  const ctx = canvas.getContext(`2d`);
+  if (!ctx) return;
+
+  // Logical 16-bit pixel grid: 160 x 90 scaled cleanly onto 640 x 360
+  const W = 160;
+  const H = 90;
+  canvas.width = 640;
+  canvas.height = 360;
+  ctx.imageSmoothingEnabled = false;
+
+  const off = document.createElement(`canvas`);
+  off.width = W * 2;
+  off.height = H * 2;
+  const g = off.getContext(`2d`);
+  g.imageSmoothingEnabled = false;
+  g.scale(2, 2);
+
+  function px(x, y, w, h, color) {
+    g.fillStyle = color;
+    const r = n => Math.round(n * 2) / 2;
+    g.fillRect(r(x), r(y), r(w), r(h));
+  }
+
+  // 1. Background Scene
+  const bg = cfg.background || `garage`;
+  if (bg === `garage`) {
+    px(0, 0, W, 62, `#16161b`);
+    for (let i = 10; i < W; i += 28) {
+      px(i, 6, 16, 3, `#e5e5ea`);
+      px(i + 2, 9, 12, 1, `#a8a8b3`);
+    }
+    px(0, 44, W, 2, `#2c2c34`);
+    px(0, 62, W, 28, `#222228`);
+    px(0, 62, W, 1, `#d92638`);
+  } else if (bg === `canyon`) {
+    px(0, 0, W, 30, `#2d1b2e`);
+    px(0, 30, W, 22, `#6b2f37`);
+    px(0, 52, W, 10, `#b85a3a`);
+    px(116, 22, 18, 18, `#e5a93c`);
+    px(0, 42, 48, 20, `#1d141c`);
+    px(108, 46, 52, 16, `#241820`);
+    px(0, 62, W, 28, `#242024`);
+  } else if (bg === `pitlane`) {
+    px(0, 0, W, 50, `#141920`);
+    px(0, 40, W, 22, `#252a34`);
+    for (let i = 0; i < W; i += 8) {
+      px(i, 62, 4, 3, (i / 8) % 2 === 0 ? `#d92638` : `#f4f4f6`);
+    }
+    px(0, 65, W, 25, `#1d1f24`);
+  } else if (bg === `touge`) {
+    px(0, 0, W, 62, `#0e131f`);
+    px(18, 10, 2, 2, `#f4f4f6`); px(72, 15, 1, 1, `#f4f4f6`); px(130, 8, 2, 2, `#f4f4f6`);
+    px(0, 36, 70, 26, `#182030`);
+    px(58, 30, 102, 32, `#131926`);
+    px(0, 56, W, 6, `#353844`);
+    px(0, 62, W, 28, `#191a20`);
+    for (let i = 8; i < W; i += 16) px(i, 74, 8, 2, `#e5a93c`);
+  } else {
+    // dynobay
+    px(0, 0, W, 62, `#121418`);
+    for (let x = 0; x < W; x += 12) px(x, 0, 1, 62, `#1d2129`);
+    for (let y = 0; y < 62; y += 12) px(0, y, W, 1, `#1d2129`);
+    px(0, 62, W, 28, `#1c1e24`);
+    px(30, 64, 24, 4, `#d92638`);
+    px(102, 64, 24, 4, `#d92638`);
+  }
+
+  // Ground shadow
+  px(22, 69, 116, 4, `#0a0a0c`);
+
+  // 2. Suspension Offset & Wheel Size
+  const suspMap = { lifted: -5, stock: 0, lowered: 3, slammed: 5 };
+  const rideY = suspMap[cfg.suspension || `stock`] || 0;
+  const wheelR = ({ '15': 8, '17': 9, '19': 10, '20': 11 }[cfg.wheelSize || `17`]) || 9;
+  const frontWheelX = 114;
+  const rearWheelX = 44;
+  const wheelCenterY = 63;
+
+  // Template Geometry
+  const tpl = VEHICLE_TEMPLATES.find(t => t.id === cfg.templateId) || VEHICLE_TEMPLATES[0];
+  const bodyColor = cfg.bodyColor || tpl.defaultColor;
+  const darkTint = { clear: `#3d4e5c`, light: `#28333d`, dark: `#181e24`, limo: `#0c0f12` }[cfg.tint || `dark`] || `#181e24`;
+  const bodyY = 44 + rideY;
+
+  // 3. Exhaust
+  const exh = cfg.exhaust || `single`;
+  if (exh === `single`) {
+    px(18, bodyY + 15, 7, 3, `#a8a8b3`);
+  } else if (exh === `dual`) {
+    px(17, bodyY + 14, 8, 2, `#d4d4dc`);
+    px(17, bodyY + 17, 8, 2, `#d4d4dc`);
+  } else if (exh === `quad`) {
+    px(18, bodyY + 15, 7, 4, `#d4d4dc`);
+    px(16, bodyY + 16, 2, 2, `#52525c`);
+  } else if (exh === `blast`) {
+    px(14, bodyY + 13, 11, 2, `#73c2fb`);
+    px(13, bodyY + 11, 12, 2, `#c874ff`);
+  }
+
+  // 4. Body outline for each model (rear to front)
+  const kind = tpl.body;
+  const SHAPES = {
+    wrx: [`22,15 22,1 34,0 50,-11 82,-11 98,-1 132,2 139,7 138,16`, `42,-1 53,-9 80,-9 92,-1`],
+    evo: [`22,15 23,-1 38,-1 52,-11 82,-11 99,-1 136,3 139,8 137,16`, `44,-1 55,-9 80,-9 93,-1`],
+    silvia: [`23,15 22,3 40,0 58,-10 80,-10 100,0 134,5 140,10 138,16`, `48,0 60,-8 79,-8 94,0`],
+    skyline: [`22,15 22,0 40,-1 52,-11 82,-11 96,-1 137,2 138,16`, `43,-1 54,-9 80,-9 91,-1`],
+    gtr: [`22,15 21,-1 36,-2 60,-11 82,-10 102,0 135,3 140,9 137,16`, `50,-1 62,-9 80,-8 95,0`],
+    supra: [`23,15 21,4 27,-1 50,-8 66,-11 80,-10 97,0 122,1 137,7 139,16`, `50,-2 66,-9 79,-8 91,0`],
+    ae86: [`23,15 23,0 44,-11 80,-11 98,-1 137,3 137,16`, `34,-1 47,-9 78,-9 92,-1`],
+    rx7: [`24,15 22,4 30,0 54,-9 70,-11 84,-9 100,1 128,3 140,10 137,16`, `50,-1 62,-8 80,-8 93,1`],
+    miata: [`26,15 24,4 32,0 66,0 69,1 90,1 108,0 132,4 138,10 135,16`, `72,1 78,-8 82,-8 91,1`],
+    civic: [`25,15 24,-2 34,-12 76,-13 98,-3 130,2 137,9 135,16`, `31,-2 39,-10 75,-11 92,-2`],
+    golf: [`25,15 25,-1 31,-13 82,-13 97,-2 133,1 137,6 136,16`, `33,-2 36,-11 79,-11 91,-2`],
+    tacoma: [`22,15 22,-2 74,-2 76,-15 104,-15 116,-3 136,-1 139,4 138,16`, `80,-3 81,-12 101,-12 110,-3`],
+    mustang: [`22,15 21,0 36,-1 62,-10 82,-10 98,-1 138,1 140,5 137,16`, `47,-2 64,-8 80,-8 92,-1`],
+    camaro: [`22,15 21,-1 40,-1 60,-9 82,-9 99,0 139,3 138,16`, `50,-1 63,-7 80,-7 91,0`],
+    bmw_e36: [`23,15 23,0 40,0 52,-11 80,-11 95,-1 134,1 137,4 136,16`, `43,0 54,-9 78,-9 89,-1`],
+    porsche_911: [`24,15 23,5 36,-1 62,-10 80,-11 96,-1 116,4 134,3 139,10 136,16`, `52,0 65,-8 78,-9 89,-1`],
+  };
+  const shape = SHAPES[tpl.id] || SHAPES.silvia;
+  function poly(points, fill) {
+    g.beginPath();
+    points.split(` `).forEach((pt, i) => {
+      const [x, y] = pt.split(`,`).map(Number);
+      if (i) g.lineTo(x, bodyY + y); else g.moveTo(x, bodyY + y);
+    });
+    g.closePath();
+    g.fillStyle = fill; g.fill();
+    g.strokeStyle = `#0c0c0e`; g.lineWidth = 0.75; g.stroke();
+  }
+  if (tpl.id === `wrx`) {
+    g.drawImage(makeWrxSprite(bodyColor), 22, bodyY - 14, 118, 38);
+  } else {
+  poly(shape[0], bodyColor);
+  poly(shape[1], darkTint);
+  if (tpl.id !== `tacoma` && tpl.id !== `miata`) px(70, bodyY - 7, 1.5, 7, bodyColor);   // window pillar
+  px(68, bodyY + 1, 0.5, 13, `#0c0c0e`);  // door seam
+  px(92, bodyY + 1, 0.5, 13, `#0c0c0e`);
+  px(72, bodyY + 3, 5, 1, `#d4d4dc`);     // door handle
+  px(92, bodyY - 1, 4, 2.5, `#18181c`);   // mirror
+  px(58, bodyY + 15, 44, 1.5, `#18181c`); // side skirt
+  }
+
+  // Hood scoop for WRX / Evo / Mustang
+  if (tpl.hoodScoop && tpl.id !== `wrx`) {
+    px(104, bodyY - 2, 14, 3, `#18181c`);
+  }
+
+  // Body shading line (the WRX sprite has its own)
+  if (tpl.id !== `wrx`) {
+    px(26, bodyY + 7, 108, 1, `rgba(255,255,255,0.22)`);
+    px(26, bodyY + 14, 108, 2, `rgba(0,0,0,0.28)`);
+  }
+
+  // 5. Body Kit
+  const kit = cfg.bodyKit || `stock`;
+  if (kit === `street`) {
+    px(24, bodyY + 16, 114, 3, `#18181c`);
+    px(126, bodyY + 16, 14, 3, `#d92638`);
+  } else if (kit === `widebody`) {
+    px(30, bodyY + 4, 28, 14, bodyColor);
+    px(100, bodyY + 4, 28, 14, bodyColor);
+    px(22, bodyY + 16, 118, 3, `#141418`);
+    px(124, bodyY + 12, 16, 6, `#141418`);
+  } else if (kit === `rally`) {
+    px(24, bodyY + 15, 6, 6, `#d92638`);
+    px(96, bodyY + 15, 6, 6, `#d92638`);
+    px(134, bodyY + 9, 8, 7, `#a8a8b3`);
+  }
+
+  // 6. Racing Stripes & Decals
+  if (cfg.stripe === `dual`) {
+    px(96, bodyY, 38, 2, `#f4f4f6`);
+    px(96, bodyY + 3, 38, 1, `#18181c`);
+  } else if (cfg.stripe === `side`) {
+    px(28, bodyY + 9, 104, 2, `#18181c`);
+    px(28, bodyY + 11, 104, 1, `#f4f4f6`);
+  } else if (cfg.stripe === `hood`) {
+    px(96, bodyY, 38, 5, `#18181c`);
+  }
+
+  if (cfg.decal === `number`) {
+    px(64, bodyY + 2, 16, 11, `#f4f4f6`);
+    px(68, bodyY + 4, 3, 7, `#18181c`);
+    px(73, bodyY + 4, 4, 2, `#18181c`);
+    px(75, bodyY + 6, 2, 5, `#18181c`);
+  } else if (cfg.decal === `banner`) {
+    px(52, bodyY - 9, 34, 2, `#d92638`);
+  } else if (cfg.decal === `tri`) {
+    px(40, bodyY + 3, 18, 2, `#d92638`);
+    px(44, bodyY + 6, 18, 2, `#e5a93c`);
+    px(48, bodyY + 9, 18, 2, `#2fb36a`);
+  } else if (cfg.decal === `topo`) {
+    px(36, bodyY + 4, 14, 1, `#18181c`);
+    px(39, bodyY + 7, 18, 1, `#18181c`);
+    px(34, bodyY + 10, 12, 1, `#18181c`);
+  }
+
+  // 7. Spoilers & Wings
+  const sp = cfg.spoiler || `none`;
+  if (sp === `ducktail`) {
+    px(22, bodyY - 4, 10, 4, bodyColor);
+  } else if (sp === `oem`) {
+    px(24, bodyY - 7, 14, 3, bodyColor);
+    px(27, bodyY - 4, 3, 4, bodyColor);
+  } else if (sp === `gt`) {
+    px(20, bodyY - 12, 18, 3, `#18181c`);
+    px(26, bodyY - 9, 2, 9, `#a8a8b3`);
+    px(32, bodyY - 9, 2, 9, `#a8a8b3`);
+  } else if (sp === `roof`) {
+    px(32, bodyY - 13, 10, 3, `#18181c`);
+  }
+
+  // 8. Roof Racks
+  const rack = cfg.roofRack || `none`;
+  const roofTopY = kind === `truck` ? bodyY - 16 : bodyY - 13;
+  const rackX = kind === `truck` ? 80 : 46;
+  if (rack === `basket`) {
+    px(rackX, roofTopY, 38, 2, `#18181c`);
+    px(rackX + 4, roofTopY - 3, 30, 3, `#52525c`);
+  } else if (rack === `boards`) {
+    px(rackX, roofTopY, 40, 2, `#a8a8b3`);
+    px(rackX + 2, roofTopY - 3, 36, 2, `#d92638`);
+  } else if (rack === `lightbar`) {
+    px(rackX + 4, roofTopY, 32, 2, `#18181c`);
+    px(rackX + 30, roofTopY - 3, 6, 3, `#fef08a`);
+  }
+
+  // 9. Headlights & Taillights
+  const lgt = cfg.lights || `oem`;
+  const headColor = lgt === `yellow` ? `#facc15` : lgt === `led` ? `#bae6fd` : lgt === `smoked` ? `#52525c` : `#f4f4f6`;
+  const tailColor = lgt === `smoked` ? `#7f1d1d` : `#ff3b4e`;
+  if (tpl.id !== `wrx` || lgt !== `oem`) px(130, bodyY + 3, 7, 4, headColor);
+  if (tpl.id !== `wrx` || lgt !== `oem`) px(23, bodyY + 3, 6, 5, tailColor);
+
+  // 10. Wheels & Wheel Styles
+  function drawWheel(cx) {
+    if (tpl.id === `wrx`) {
+      const spokes = { aero: 5, mesh: 14, beadlock: 8, '6spoke': 6 }[cfg.wheelStyle] || 10;
+      g.beginPath(); g.arc(cx, wheelCenterY, wheelR + 1.5, 0, Math.PI * 2); g.fillStyle = `#08080b`; g.fill();
+      drawFineWheel(g, cx, wheelCenterY, wheelR + 0.5, cfg.wheelColor || `#d4d4dc`, spokes);
+      return;
+    }
+    // Wheel well cutout
+    g.beginPath(); g.arc(cx, wheelCenterY, wheelR + 1.5, 0, Math.PI * 2); g.fillStyle = `#0c0c0e`; g.fill();
+    // Tire circle approximation in pixels
+    for (let dy = -wheelR; dy <= wheelR; dy += 0.5) {
+      for (let dx = -wheelR; dx <= wheelR; dx += 0.5) {
+        const d2 = dx * dx + dy * dy;
+        if (d2 <= wheelR * wheelR) {
+          const rimR = wheelR - 3;
+          if (d2 <= rimR * rimR) {
+            const wCol = cfg.wheelColor || `#d4d4dc`;
+            let color = `#18181c`;
+            if (cfg.wheelStyle === `aero`) {
+              color = d2 <= 4 ? `#d92638` : wCol;
+            } else if (cfg.wheelStyle === `mesh`) {
+              color = Math.abs(dx + dy) % 2 === 0 ? wCol : `#27272e`;
+            } else if (cfg.wheelStyle === `beadlock`) {
+              color = d2 >= (rimR - 1) * (rimR - 1) ? `#a8a8b3` : wCol;
+            } else if (cfg.wheelStyle === `6spoke`) {
+              color = (Math.abs(dx) <= 1 || Math.abs(dy) <= 1 || Math.abs(dx - dy) <= 1) ? wCol : `#18181c`;
+            } else {
+              color = (Math.abs(dx) <= 1 || Math.abs(dy) <= 1) ? wCol : `#18181c`;
+            }
+            px(cx + dx, wheelCenterY + dy, 0.5, 0.5, color);
+          } else {
+            px(cx + dx, wheelCenterY + dy, 0.5, 0.5, `#111114`);
+          }
+        }
+      }
+    }
+    px(cx - 1, wheelCenterY - 1, 2, 2, `#d92638`);
+  }
+  drawWheel(rearWheelX);
+  drawWheel(frontWheelX);
+
+  // Upscale cleanly to display canvas
+  ctx.drawImage(off, 0, 0, W * 2, H * 2, 0, 0, canvas.width, canvas.height);
+
+  // Crisp pixel HUD overlay on bottom bar (Vehicle Name & Plate)
+  ctx.fillStyle = `rgba(14, 14, 16, 0.85)`;
+  ctx.fillRect(0, 324, 640, 36);
+  ctx.fillStyle = `#d92638`;
+  ctx.fillRect(0, 324, 640, 2);
+  ctx.fillStyle = `#f4f4f6`;
+  ctx.font = `600 14px "IBM Plex Mono", monospace`;
+  ctx.fillText((cfg.vehicleName || `CUSTOM PIXEL RIDE`).toUpperCase(), 16, 347);
+
+  // License Plate Badge
+  const plate = (cfg.plateText || `POTHOLE`).toUpperCase().slice(0, 8);
+  ctx.fillStyle = `#f4f4f6`;
+  ctx.fillRect(512, 330, 112, 24);
+  ctx.strokeStyle = `#d92638`;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(512, 330, 112, 24);
+  ctx.fillStyle = `#111114`;
+  ctx.font = `700 13px "IBM Plex Mono", monospace`;
+  ctx.fillText(plate, 524, 347);
+}
+
+// =========================================================================
+// Navigation & Header Rendering
+// =========================================================================
+function navigateTo(page, vehicleId) {
+  appState.currentPage = page;
+  if (vehicleId) appState.selectedVehicleId = vehicleId;
+  const nav = document.getElementById(`main-nav`);
+  if (nav) nav.classList.remove(`is-open`);
+  renderAll();
+  window.scrollTo({ top: 0, behavior: `smooth` });
+  persistState();
+}
+
+function toggleMobileNav() {
+  const nav = document.getElementById(`main-nav`);
+  if (nav) nav.classList.toggle(`is-open`);
+}
+
+function renderHeaderAccount() {
+  const area = document.getElementById(`header-account-area`);
+  if (!area) return;
+  const user = getCurrentUser();
+  if (!user) {
+    area.innerHTML = `
+      <button type="button" class="btn btn-secondary btn-sm" onclick="openAuthModal('login')">Sign In</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="openAuthModal('register')">Join Club</button>
+    `;
+  } else {
+    const adminBtn = user.role === `admin`
+      ? `<button type="button" class="btn btn-secondary btn-sm" onclick="navigateTo('admin')">Admin</button>`
+      : ``;
+    area.innerHTML = `
+      <button type="button" class="btn btn-secondary btn-sm" onclick="navigateTo('dashboard')">
+        ${sessionMediaPreviews.avatars[user.id]
+          ? `<img src="${sessionMediaPreviews.avatars[user.id]}" alt="" style="width:20px;height:20px;border-radius:50%;object-fit:cover;">`
+          : `<span style="display:inline-block;width:10px;height:10px;background:${user.avatarColor};border-radius:50%;"></span>`}
+        ${escapeHtml(user.username)}
+      </button>
+      ${adminBtn}
+      <button type="button" class="btn btn-ghost btn-sm" onclick="signOutUser()">Sign Out</button>
+    `;
+  }
+
+  document.querySelectorAll(`.nav-link`).forEach(btn => {
+    btn.classList.toggle(`is-active`, btn.dataset.page === appState.currentPage);
+  });
+}
+
+// =========================================================================
+// Auth Modal & Account Actions
+// =========================================================================
+function openAuthModal(mode) {
+  authMode = mode || `login`;
+  const modal = document.getElementById(`auth-modal`);
+  if (modal) modal.classList.add(`is-open`);
+  renderAuthForm();
+}
+
+function closeAuthModal() {
+  const modal = document.getElementById(`auth-modal`);
+  if (modal) modal.classList.remove(`is-open`);
+}
+
+function switchAuthMode(mode) {
+  authMode = mode;
+  renderAuthForm();
+}
+
+function renderAuthForm() {
+  const box = document.getElementById(`auth-form-container`);
+  const loginBtn = document.getElementById(`tab-login-btn`);
+  const regBtn = document.getElementById(`tab-register-btn`);
+  if (!box) return;
+  if (loginBtn) loginBtn.classList.toggle(`btn-primary`, authMode === `login`);
+  if (regBtn) regBtn.classList.toggle(`btn-primary`, authMode === `register`);
+
+  if (authMode === `login`) {
+    const userOpts = appState.users.map(u => `<option value="${u.id}">${escapeHtml(u.username)} (${escapeHtml(u.role)} · ${escapeHtml(u.tier)})</option>`).join(``);
+    box.innerHTML = `
+      <div class="stack-md">
+        <div class="notice-strip">
+          <span style="font-size:0.86rem;color:var(--on-surface-variant);">Select a registered profile or enter your username to sign in. Session state persists in your notebook workspace.</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="login-user-select">Quick Demo / Member Account</label>
+          <select id="login-user-select" class="field-select">${userOpts}</select>
+        </div>
+        <div id="auth-error-msg" style="color:var(--error);font-size:0.85rem;"></div>
+        <button type="button" class="btn btn-primary" onclick="handleLoginSubmit()">Sign In to Garage</button>
+      </div>
+    `;
+  } else {
+    box.innerHTML = `
+      <div class="stack-md">
+        <div class="field-group">
+          <label class="field-label" for="reg-username">Username</label>
+          <input type="text" id="reg-username" class="field-input" placeholder="e.g. CanyonCarver92">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="reg-email">Email Address</label>
+          <input type="email" id="reg-email" class="field-input" placeholder="driver@example.com">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="reg-location">City / State</label>
+          <input type="text" id="reg-location" class="field-input" placeholder="Austin, TX">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="reg-bio">Driver Bio</label>
+          <textarea id="reg-bio" class="field-textarea" placeholder="Tell the community what you drive or build."></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="reg-avatar-color">Profile Emblem Color</label>
+          <select id="reg-avatar-color" class="field-select">
+            <option value="#d92638">Motorsport Red</option>
+            <option value="#2fb36a">Track Green</option>
+            <option value="#e5a93c">Rally Amber</option>
+            <option value="#3b82f6">Blueprint Blue</option>
+          </select>
+        </div>
+        <div id="auth-error-msg" style="color:var(--error);font-size:0.85rem;"></div>
+        <button type="button" class="btn btn-primary" onclick="handleRegisterSubmit()">Create Member Account</button>
+      </div>
+    `;
+  }
+}
+
+function handleLoginSubmit() {
+  const sel = document.getElementById(`login-user-select`);
+  if (!sel) return;
+  const user = appState.users.find(u => u.id === sel.value);
+  if (!user) return;
+  appState.currentUserId = user.id;
+  closeAuthModal();
+  renderAll();
+  persistState();
+  showToast(`Signed in as ${user.username}`);
+}
+
+function handleRegisterSubmit() {
+  const uEl = document.getElementById(`reg-username`);
+  const eEl = document.getElementById(`reg-email`);
+  const lEl = document.getElementById(`reg-location`);
+  const bEl = document.getElementById(`reg-bio`);
+  const cEl = document.getElementById(`reg-avatar-color`);
+  const errEl = document.getElementById(`auth-error-msg`);
+  if (!uEl || !eEl || !errEl) return;
+
+  const username = uEl.value.trim();
+  const email = eEl.value.trim();
+  if (username.length < 3) {
+    errEl.textContent = `Username must be at least 3 characters.`;
+    return;
+  }
+  if (!email.includes(`@`)) {
+    errEl.textContent = `Please enter a valid email address.`;
+    return;
+  }
+  if (appState.users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+    errEl.textContent = `That username is already taken.`;
+    return;
+  }
+
+  const newUser = {
+    id: `u_${Date.now()}`,
+    username: username,
+    email: email,
+    role: `member`,
+    tier: `free`,
+    bio: (bEl ? bEl.value.trim() : ``) || `Enthusiast member of Pothole Surfers.`,
+    location: (lEl ? lEl.value.trim() : ``) || `USA`,
+    avatarColor: cEl ? cEl.value : `#d92638`,
+    avatarBadge: `Helmet`,
+    status: `active`
+  };
+  appState.users.push(newUser);
+  appState.currentUserId = newUser.id;
+  closeAuthModal();
+  navigateTo(`dashboard`);
+  showToast(`Welcome to Pothole Surfers, ${username}!`);
+}
+
+function signOutUser() {
+  appState.currentUserId = null;
+  renderAll();
+  persistState();
+  showToast(`Signed out. Browse freely or sign back in anytime.`);
+}
+
+// =========================================================================
+// Page Renderers
+// =========================================================================
+function renderAll() {
+  persistState();
+  renderHeaderAccount();
+  const main = document.getElementById(`app-main`);
+  if (!main) return;
+
+  const page = appState.currentPage;
+  if (page === `home`) main.innerHTML = renderHomePage();
+  else if (page === `community`) main.innerHTML = renderCommunityPage(false);
+  else if (page === `featured`) main.innerHTML = renderCommunityPage(true);
+  else if (page === `vehicle_detail`) main.innerHTML = renderVehicleDetailPage();
+  else if (page === `pixel`) main.innerHTML = renderPixelCreatorPage();
+  else if (page === `competitions`) main.innerHTML = renderCompetitionsPage();
+  else if (page === `membership`) main.innerHTML = renderMembershipPage();
+  else if (page === `partners`) main.innerHTML = renderPartnersPage();
+  else if (page === `shop`) main.innerHTML = renderShopPage();
+  else if (page === `about`) main.innerHTML = renderAboutPage();
+  else if (page === `contact`) main.innerHTML = renderContactPage();
+  else if (page === `dashboard`) main.innerHTML = renderDashboardPage();
+  else if (page === `admin`) main.innerHTML = renderAdminPage();
+  else main.innerHTML = renderHomePage();
+
+  if (page === `pixel`) {
+    const canvas = document.getElementById(`pixel-canvas`);
+    if (canvas) renderPixelCarOnCanvas(canvas, pixelConfig);
+    appState.pixelGarages.forEach(p => {
+      const thumb = document.getElementById(`px-thumb-${p.id}`);
+      if (thumb) renderPixelCarOnCanvas(thumb, p);
+    });
+  }
+  if (page === `dashboard`) {
+    const user = getCurrentUser();
+    if (user) {
+      appState.pixelGarages.filter(p => p.ownerId === user.id).forEach(p => {
+        const dashThumb = document.getElementById(`dash-px-thumb-${p.id}`);
+        if (dashThumb) renderPixelCarOnCanvas(dashThumb, p);
+      });
+    }
+  }
+  if (page === `home`) {
+    const mini = document.getElementById(`home-pixel-preview`);
+    if (mini) renderPixelCarOnCanvas(mini, appState.pixelGarages[0] || pixelConfig);
+  }
+  if (window.lucide && typeof window.lucide.createIcons === `function`) {
+    window.lucide.createIcons();
+  }
+}
+
+// --- 1. HOME PAGE ---
+function renderHomePage() {
+  const featuredBuilds = appState.vehicles.filter(v => v.featured).slice(0, 3);
+  const totalLikes = appState.vehicles.reduce((sum, v) => sum + v.likes.length, 0);
+
+  return `
+    <section class="hero-grid">
+      <div class="stack-md">
+        <span class="mono-label" style="color:var(--primary-text);">NATIONWIDE ENTHUSIAST COMMUNITY</span>
+        <h1 class="display-title">${escapeHtml(appState.homepageConfig.headline)}</h1>
+        <p class="subhead" style="color:var(--on-surface-variant);font-weight:400;">
+          ${escapeHtml(appState.homepageConfig.subtitle)}
+        </p>
+        <p class="prose-limit" style="margin:0;">
+          ${escapeHtml(appState.homepageConfig.announcement)}
+        </p>
+        <div class="row-wrap" style="padding-top:var(--space-sm);">
+          <button type="button" class="btn btn-primary" onclick="${getCurrentUser() ? `navigateTo('dashboard')` : `openAuthModal('register')`}">
+            Join the Community
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="navigateTo('community')">
+            Browse Builds
+          </button>
+          <button type="button" class="btn btn-ghost" onclick="navigateTo('pixel')">
+            Build Your Pixel Ride
+          </button>
+        </div>
+      </div>
+      <div class="hero-stage stack-sm">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="mono-label">GARAGE SPOTLIGHT</span>
+          <span class="tag tag-red">FEATURED</span>
+        </div>
+        ${featuredBuilds[0] ? renderVehicleSvg(featuredBuilds[0].bodyStyle, featuredBuilds[0].color, `${featuredBuilds[0].year} ${featuredBuilds[0].make} ${featuredBuilds[0].model}`) : ``}
+        <div class="kpi-strip">
+          <div class="key-tile">
+            <div class="mono-label">GARAGE BUILDS</div>
+            <div class="key-value">${appState.vehicles.length}</div>
+          </div>
+          <div class="key-tile">
+            <div class="mono-label">PIXEL RIDES</div>
+            <div class="key-value">${appState.pixelGarages.length}</div>
+          </div>
+          <div class="key-tile">
+            <div class="mono-label">APPRECIATION</div>
+            <div class="key-value">${totalLikes}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stack-md" style="margin-bottom:var(--space-2xl);">
+      <div class="section-head">
+        <div>
+          <span class="mono-label">CURATED SHOWCASE</span>
+          <h2 class="section-title">Featured Vehicle Showcase</h2>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="navigateTo('featured')">View All Featured</button>
+      </div>
+      <div class="card-grid">
+        ${featuredBuilds.map(v => renderVehicleCard(v)).join(``)}
+      </div>
+    </section>
+
+    <section class="two-col" style="margin-bottom:var(--space-2xl);">
+      <div class="layer stack-md">
+        <div class="section-head" style="margin-bottom:0;">
+          <div>
+            <span class="mono-label">INTERACTIVE STUDIO</span>
+            <h2 class="section-title">Build Your Pixel Ride</h2>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="navigateTo('pixel')">Launch Creator</button>
+        </div>
+        <p class="prose-limit" style="margin:0;">
+          Design custom 16-bit cars across 16 chassis templates—from WRX and Skyline coupes to Tacoma overland rigs and Porsche 911s. Customize paint, stance, wings, wheels, and plates, then download PNGs or save to your Pixel Garage.
+        </p>
+        <canvas id="home-pixel-preview" style="width:100%;height:auto;aspect-ratio:16/9;image-rendering:pixelated;border:var(--rule);"></canvas>
+      </div>
+
+      <div class="layer stack-md">
+        <div class="section-head" style="margin-bottom:0;">
+          <div>
+            <span class="mono-label">GARAGE PULSE</span>
+            <h2 class="section-title">Latest Community Activity</h2>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="navigateTo('community')">Explore</button>
+        </div>
+        <div class="stack-sm">
+          ${appState.vehicles.slice(0, 4).map(v => {
+            const owner = getUserById(v.ownerId);
+            return `
+              <div class="layer-mid" style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+                <div>
+                  <strong>${escapeHtml(v.year)} ${escapeHtml(v.make)} ${escapeHtml(v.model)}</strong>
+                  <div class="mono-label">${escapeHtml(owner.username)} · ${v.hp} HP · ${escapeHtml(v.category)}</div>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="openVehicleDetail('${v.id}')">Inspect</button>
+              </div>
+            `;
+          }).join(``)}
+        </div>
+      </div>
+    </section>
+
+    <section class="two-col" style="margin-bottom:var(--space-2xl);">
+      <div class="layer stack-md">
+        <span class="mono-label">CLUB ACCESS</span>
+        <h2 class="section-title">Membership Preview</h2>
+        <div class="stack-sm">
+          ${MEMBERSHIP_TIERS.map(t => `
+            <div class="layer-mid" style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <strong>${t.name}</strong>
+                <div style="font-size:0.86rem;color:var(--on-surface-variant);">${t.perks[0]}</div>
+              </div>
+              <span class="mono-label" style="color:var(--on-surface);font-weight:600;">${t.price}</span>
+            </div>
+          `).join(``)}
+        </div>
+        <div>
+          <button type="button" class="btn btn-secondary" onclick="navigateTo('membership')">Compare Membership Tiers</button>
+        </div>
+      </div>
+
+      <div class="layer stack-md">
+        <span class="mono-label">MEMBER PERKS</span>
+        <h2 class="section-title">Partner Discounts Preview</h2>
+        <p class="prose-limit" style="margin:0;">
+          Directory slots are structured for automotive parts, tires &amp; wheels, performance shops, detailing, apparel, and recovery equipment. Verified partner discount codes appear here as partners onboard.
+        </p>
+        <div class="stack-sm">
+          ${appState.partners.slice(0, 3).map(p => `
+            <div class="layer-mid" style="display:flex;justify-content:space-between;align-items:center;">
+              <span>${escapeHtml(p.name)}</span>
+              <span class="tag">${escapeHtml(p.category)}</span>
+            </div>
+          `).join(``)}
+        </div>
+        <div>
+          <button type="button" class="btn btn-secondary" onclick="navigateTo('partners')">Browse Partner Directory</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="layer stack-md">
+      <span class="mono-label">OUR CULTURE</span>
+      <h2 class="section-title">What Is Pothole Surfers?</h2>
+      <p class="prose-limit" style="margin:0;">
+        Pothole Surfers was built for every enthusiast who wrenches in a driveway, chases apexes at weekend track days, rigs up overland trails, or keeps a daily driver spotless through real-world city roads. Whether your car is a $3,000 project hatchback or a built GT coupe, every build has a story and a spot in the paddock.
+      </p>
+      <div class="row-wrap">
+        <button type="button" class="btn btn-primary" onclick="navigateTo('about')">Read Our Story</button>
+        <button type="button" class="btn btn-secondary" onclick="navigateTo('competitions')">View Free-Entry Competitions</button>
+      </div>
+    </section>
+  `;
+}
+
+// --- 2 & 3. COMMUNITY & FEATURED BUILDS ---
+function renderVehicleCard(v) {
+  const owner = getUserById(v.ownerId);
+  const user = getCurrentUser();
+  const liked = user && v.likes.includes(user.id);
+  const saved = user && v.saves.includes(user.id);
+
+  return `
+    <article class="build-card">
+      <div class="build-visual">
+        ${sessionMediaPreviews.vehicles[v.id]
+          ? `<img src="${sessionMediaPreviews.vehicles[v.id]}" alt="${escapeHtml(v.year)} ${escapeHtml(v.make)} ${escapeHtml(v.model)}" style="width:100%;height:165px;object-fit:cover;">`
+          : renderVehicleSvg(v.bodyStyle, v.color, `${v.year} ${v.make}`)}
+        ${v.featured ? `<span class="tag tag-red" style="position:absolute;top:10px;right:10px;">Featured</span>` : ``}
+      </div>
+      <div class="build-body">
+        <div>
+          <span class="mono-label">${escapeHtml(v.category)} · ${v.hp} HP</span>
+          <h3 class="subhead" style="margin-top:2px;">${escapeHtml(v.year)} ${escapeHtml(v.make)} ${escapeHtml(v.model)}</h3>
+          <div style="font-size:0.85rem;color:var(--on-surface-variant);margin-top:2px;">
+            Owner: <strong>${escapeHtml(owner.username)}</strong> ${tierBadgeHtml(owner.tier)}
+          </div>
+        </div>
+        <p style="margin:0;font-size:0.88rem;color:var(--on-surface-variant);">${escapeHtml(v.description.slice(0, 110))}${v.description.length > 110 ? `…` : ``}</p>
+        <div class="build-actions">
+          <div class="row-wrap">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="toggleVehicleLike('${v.id}')">
+              ${liked ? `♥` : `♡`} ${v.likes.length}
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="toggleVehicleSave('${v.id}')">
+              ${saved ? `Saved` : `Save`}
+            </button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="openVehicleDetail('${v.id}')">View Build</button>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderCommunityPage(featuredOnly) {
+  const categories = [`All`, `Street / Drift`, `Rally / Track`, `Off-Road`, `Budget / Classic`];
+  const list = appState.vehicles.filter(v => {
+    if (featuredOnly && !v.featured) return false;
+    if (communityFilter.category !== `All` && v.category !== communityFilter.category) return false;
+    if (communityFilter.query.trim()) {
+      const q = communityFilter.query.toLowerCase();
+      const owner = getUserById(v.ownerId);
+      const hay = `${v.year} ${v.make} ${v.model} ${v.category} ${owner.username}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  return `
+    <div class="section-head">
+      <div>
+        <span class="mono-label">${featuredOnly ? `EDITORIAL SPOTLIGHT` : `NATIONWIDE GARAGE`}</span>
+        <h1 class="display-title">${featuredOnly ? `Featured Builds` : `Community Garage`}</h1>
+      </div>
+      <div class="row-wrap">
+        <button type="button" class="btn btn-primary" onclick="${getCurrentUser() ? `navigateTo('dashboard')` : `openAuthModal('register')`}">
+          ${getCurrentUser() ? `Submit / Manage Build` : `Join to Upload Build`}
+        </button>
+      </div>
+    </div>
+
+    <div class="layer-mid form-row" style="margin-bottom:var(--space-lg);">
+      <div class="field-group" style="flex:1;min-width:220px;">
+        <label class="field-label" for="comm-search">Search Make, Model, or Builder</label>
+        <input type="text" id="comm-search" class="field-input" value="${escapeHtml(communityFilter.query)}" oninput="updateCommunitySearch(this.value)" placeholder="e.g. Silvia, Tacoma, ApexRunner86">
+      </div>
+      <div class="field-group" style="min-width:200px;">
+        <label class="field-label" for="comm-cat">Build Category</label>
+        <select id="comm-cat" class="field-select" onchange="updateCommunityCategory(this.value)">
+          ${categories.map(c => `<option value="${c}" ${communityFilter.category === c ? `selected` : ``}>${c}</option>`).join(``)}
+        </select>
+      </div>
+    </div>
+
+    ${list.length === 0 ? `
+      <div class="layer stack-sm">
+        <strong>No matching vehicle builds found.</strong>
+        <span style="color:var(--on-surface-variant);">Try clearing your search filter or upload a new build from your Member Dashboard.</span>
+        <div><button type="button" class="btn btn-secondary btn-sm" onclick="resetCommunityFilters()">Reset Filters</button></div>
+      </div>
+    ` : `
+      <div class="card-grid">
+        ${list.map(v => renderVehicleCard(v)).join(``)}
+      </div>
+    `}
+  `;
+}
+
+function updateCommunitySearch(val) {
+  communityFilter.query = val;
+  renderAll();
+  const el = document.getElementById(`comm-search`);
+  if (el) {
+    el.focus();
+    el.setSelectionRange(val.length, val.length);
+  }
+}
+function updateCommunityCategory(val) { communityFilter.category = val; renderAll(); }
+function resetCommunityFilters() { communityFilter = { query: ``, category: `All` }; renderAll(); }
+
+function openVehicleDetail(id) {
+  navigateTo(`vehicle_detail`, id);
+}
+
+function renderVehicleDetailPage() {
+  const v = appState.vehicles.find(item => item.id === appState.selectedVehicleId) || appState.vehicles[0];
+  if (!v) return `<div class="layer">Vehicle not found. <button type="button" class="btn btn-secondary" onclick="navigateTo('community')">Back to Garage</button></div>`;
+  const owner = getUserById(v.ownerId);
+  const user = getCurrentUser();
+  const isOwner = user && user.id === v.ownerId;
+  const liked = user && v.likes.includes(user.id);
+  const saved = user && v.saves.includes(user.id);
+
+  return `
+    <div style="margin-bottom:var(--space-md);">
+      <button type="button" class="btn btn-ghost btn-sm" onclick="navigateTo('community')">← Back to Community Garage</button>
+    </div>
+
+    <div class="split-asymmetric">
+      <div class="stack-lg">
+        <div class="layer">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-md);">
+            <span class="mono-label">${escapeHtml(v.category)}</span>
+            ${v.featured ? `<span class="tag tag-red">Featured Build</span>` : v.featuredRequested ? `<span class="tag tag-amber">Featured Consideration Pending</span>` : ``}
+          </div>
+          <div class="build-visual" style="min-height:240px;">
+            ${sessionMediaPreviews.vehicles[v.id]
+              ? `<img src="${sessionMediaPreviews.vehicles[v.id]}" alt="${escapeHtml(v.year)} ${escapeHtml(v.make)} ${escapeHtml(v.model)}" style="width:100%;max-height:320px;object-fit:cover;">`
+              : renderVehicleSvg(v.bodyStyle, v.color, `${v.year} ${v.make} ${v.model}`)}
+          </div>
+          <div style="margin-top:var(--space-md);">
+            <h1 class="display-title">${escapeHtml(v.year)} ${escapeHtml(v.make)} ${escapeHtml(v.model)}</h1>
+            <p class="prose-limit" style="margin-top:var(--space-sm);">${escapeHtml(v.description)}</p>
+          </div>
+          <div class="row-wrap" style="margin-top:var(--space-md);">
+            <button type="button" class="btn btn-primary btn-sm" onclick="toggleVehicleLike('${v.id}')">
+              ${liked ? `♥ Liked` : `♡ Like Build`} (${v.likes.length})
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleVehicleSave('${v.id}')">
+              ${saved ? `Saved to Favorites` : `Save Favorite`} (${v.saves.length})
+            </button>
+            ${isOwner && !v.featured ? `
+              <button type="button" class="btn btn-secondary btn-sm" onclick="requestFeatured('${v.id}')">
+                ${v.featuredRequested ? `Featured Review Requested` : `Submit for Featured Consideration`}
+              </button>
+            ` : ``}
+          </div>
+        </div>
+
+        <div class="layer stack-md">
+          <h2 class="section-title">Community Comments (${v.comments.length})</h2>
+          ${user ? `
+            <div class="form-row">
+              <div class="field-group" style="flex:1;">
+                <label class="field-label" for="comment-input">Add Comment as ${escapeHtml(user.username)}</label>
+                <input type="text" id="comment-input" class="field-input" placeholder="Share feedback on this build…">
+              </div>
+              <button type="button" class="btn btn-primary" onclick="postVehicleComment('${v.id}')">Post Comment</button>
+            </div>
+          ` : `
+            <div class="notice-strip">
+              <span>Sign in to post comments on builds. <button type="button" class="btn btn-secondary btn-sm" onclick="openAuthModal('login')">Sign In</button></span>
+            </div>
+          `}
+          <div class="stack-sm">
+            ${v.comments.length === 0 ? `<span style="color:var(--on-surface-variant);">No comments yet. Start the discussion.</span>` : v.comments.map(c => {
+              const cu = getUserById(c.userId);
+              const canDel = user && (user.id === c.userId || user.role === `admin`);
+              return `
+                <div class="layer-mid" style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-sm);">
+                  <div>
+                    <div class="mono-label">${escapeHtml(cu.username)} · ${escapeHtml(c.createdAt)}</div>
+                    <p style="margin:4px 0 0;">${escapeHtml(c.text)}</p>
+                  </div>
+                  ${canDel ? `<button type="button" class="btn btn-ghost btn-sm" onclick="deleteVehicleComment('${v.id}','${c.id}')">Delete</button>` : ``}
+                </div>
+              `;
+            }).join(``)}
+          </div>
+        </div>
+      </div>
+
+      <aside class="stack-md">
+        <div class="layer stack-sm">
+          <span class="mono-label">BUILDER PROFILE</span>
+          <h3 class="subhead">${escapeHtml(owner.username)}</h3>
+          <div>${tierBadgeHtml(owner.tier)}</div>
+          <p style="margin:0;font-size:0.88rem;color:var(--on-surface-variant);">${escapeHtml(owner.bio)}</p>
+        </div>
+
+        <div class="layer stack-sm">
+          <span class="mono-label">SPECIFICATIONS</span>
+          <div class="key-tile">
+            <div class="mono-label">ESTIMATED OUTPUT</div>
+            <div class="key-value">${v.hp} HP</div>
+          </div>
+          <div class="mono-label" style="margin-top:var(--space-sm);">MODIFICATIONS LIST</div>
+          <ul style="margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px;">
+            ${v.mods.map(m => `<li>${escapeHtml(m)}</li>`).join(``)}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  `;
+}
+
+function toggleVehicleLike(id) {
+  const user = getCurrentUser();
+  if (!user) { openAuthModal(`login`); return; }
+  const v = appState.vehicles.find(item => item.id === id);
+  if (!v) return;
+  const idx = v.likes.indexOf(user.id);
+  if (idx >= 0) v.likes.splice(idx, 1);
+  else v.likes.push(user.id);
+  renderAll();
+  persistState();
+}
+
+function toggleVehicleSave(id) {
+  const user = getCurrentUser();
+  if (!user) { openAuthModal(`login`); return; }
+  const v = appState.vehicles.find(item => item.id === id);
+  if (!v) return;
+  const idx = v.saves.indexOf(user.id);
+  if (idx >= 0) { v.saves.splice(idx, 1); showToast(`Removed from saved builds`); }
+  else { v.saves.push(user.id); showToast(`Saved to your favorites`); }
+  renderAll();
+  persistState();
+}
+
+function requestFeatured(id) {
+  const v = appState.vehicles.find(item => item.id === id);
+  if (!v) return;
+  v.featuredRequested = true;
+  renderAll();
+  persistState();
+  showToast(`Submitted ${v.year} ${v.make} ${v.model} for Featured consideration.`);
+}
+
+function postVehicleComment(id) {
+  const user = getCurrentUser();
+  const inp = document.getElementById(`comment-input`);
+  if (!user || !inp) return;
+  const txt = inp.value.trim();
+  if (!txt) { showToast(`Please write a comment before posting.`); return; }
+  const v = appState.vehicles.find(item => item.id === id);
+  if (!v) return;
+  v.comments.unshift({
+    id: `c_${Date.now()}`,
+    userId: user.id,
+    text: txt,
+    createdAt: `2026-12-30`
+  });
+  renderAll();
+  persistState();
+}
+
+function deleteVehicleComment(vid, cid) {
+  const v = appState.vehicles.find(item => item.id === vid);
+  if (!v) return;
+  v.comments = v.comments.filter(c => c.id !== cid);
+  renderAll();
+  persistState();
+}
+
+// --- 4. PIXEL CAR CREATOR ("BUILD YOUR PIXEL RIDE") ---
+function renderPixelCreatorPage() {
+  const user = getCurrentUser();
+  return `
+    <div class="section-head">
+      <div>
+        <span class="mono-label">16-BIT ORIGINAL SPRITE STUDIO</span>
+        <h1 class="display-title">BUILD YOUR PIXEL RIDE</h1>
+      </div>
+      <div class="row-wrap">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="undoPixelChange()" ${pixelUndoStack.length === 0 ? `disabled` : ``}>Undo</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="resetPixelConfig()">Reset</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="downloadPixelPng()">Download PNG</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="sharePixelCreation()">Share Spec</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="savePixelCreation()">Save to Garage</button>
+      </div>
+    </div>
+
+    <div class="studio-layout" style="margin-bottom:var(--space-2xl);">
+      <div class="stack-md">
+        <div class="pixel-stage-box">
+          <canvas id="pixel-canvas"></canvas>
+          <div style="display:flex;justify-content:space-between;width:100%;align-items:center;">
+            <span class="mono-label">ORIGINAL 16-BIT PROCEDURAL CHASSIS RENDERER</span>
+            <span class="tag tag-red">${escapeHtml(pixelConfig.plateText || `POTHOLE`)}</span>
+          </div>
+        </div>
+        <div id="pixel-share-output" class="notice-strip" style="display:none;"></div>
+      </div>
+
+      <div class="studio-controls">
+        <div class="field-group">
+          <label class="field-label" for="px-name">Vehicle Name</label>
+          <input type="text" id="px-name" class="field-input" value="${escapeHtml(pixelConfig.vehicleName)}" oninput="setPixelProp('vehicleName', this.value, true)">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="px-plate">Custom License Plate (max 8 chars)</label>
+          <input type="text" id="px-plate" class="field-input" maxlength="8" value="${escapeHtml(pixelConfig.plateText)}" oninput="setPixelProp('plateText', this.value, true)">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="px-template">Chassis Template (16 Popular Types)</label>
+          <select id="px-template" class="field-select" onchange="setPixelProp('templateId', this.value)">
+            ${VEHICLE_TEMPLATES.map(t => `<option value="${t.id}" ${pixelConfig.templateId === t.id ? `selected` : ``}>${t.name}</option>`).join(``)}
+          </select>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Body Color</span>
+          <div class="swatch-row">
+            ${PIXEL_COLORS.map(c => `<button type="button" class="swatch-btn ${pixelConfig.bodyColor === c ? `is-selected` : ``}" style="background:${c};" aria-label="Body color ${c}" onclick="setPixelProp('bodyColor', '${c}')"></button>`).join(``)}
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field-group" style="flex:1;min-width:140px;">
+            <label class="field-label" for="px-wheel-style">Wheels</label>
+            <select id="px-wheel-style" class="field-select" onchange="setPixelProp('wheelStyle', this.value)">
+              ${WHEEL_STYLES.map(w => `<option value="${w.id}" ${pixelConfig.wheelStyle === w.id ? `selected` : ``}>${w.name}</option>`).join(``)}
+            </select>
+          </div>
+          <div class="field-group" style="flex:1;min-width:120px;">
+            <label class="field-label" for="px-wheel-size">Wheel Size</label>
+            <select id="px-wheel-size" class="field-select" onchange="setPixelProp('wheelSize', this.value)">
+              <option value="15" ${pixelConfig.wheelSize === `15` ? `selected` : ``}>15" Stock/Track</option>
+              <option value="17" ${pixelConfig.wheelSize === `17` ? `selected` : ``}>17" Sport</option>
+              <option value="19" ${pixelConfig.wheelSize === `19` ? `selected` : ``}>19" Performance</option>
+              <option value="20" ${pixelConfig.wheelSize === `20` ? `selected` : ``}>20" Show/Stance</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Wheel Color</span>
+          <div class="swatch-row">
+            ${WHEEL_COLORS.map(c => `<button type="button" class="swatch-btn ${pixelConfig.wheelColor === c ? `is-selected` : ``}" style="background:${c};" aria-label="Wheel color ${c}" onclick="setPixelProp('wheelColor', '${c}')"></button>`).join(``)}
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field-group" style="flex:1;">
+            <label class="field-label" for="px-susp">Suspension Height</label>
+            <select id="px-susp" class="field-select" onchange="setPixelProp('suspension', this.value)">
+              <option value="lifted" ${pixelConfig.suspension === `lifted` ? `selected` : ``}>Lifted (Overland)</option>
+              <option value="stock" ${pixelConfig.suspension === `stock` ? `selected` : ``}>Stock</option>
+              <option value="lowered" ${pixelConfig.suspension === `lowered` ? `selected` : ``}>Lowered (Coilovers)</option>
+              <option value="slammed" ${pixelConfig.suspension === `slammed` ? `selected` : ``}>Slammed (Static/Air)</option>
+            </select>
+          </div>
+          <div class="field-group" style="flex:1;">
+            <label class="field-label" for="px-kit">Body Kit</label>
+            <select id="px-kit" class="field-select" onchange="setPixelProp('bodyKit', this.value)">
+              <option value="stock" ${pixelConfig.bodyKit === `stock` ? `selected` : ``}>OEM Stock</option>
+              <option value="street" ${pixelConfig.bodyKit === `street` ? `selected` : ``}>Street Lip &amp; Skirts</option>
+              <option value="widebody" ${pixelConfig.bodyKit === `widebody` ? `selected` : ``}>Widebody Aero</option>
+              <option value="rally" ${pixelConfig.bodyKit === `rally` ? `selected` : ``}>Rally Flaps &amp; Bash Bar</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field-group" style="flex:1;">
+            <label class="field-label" for="px-spoiler">Spoilers &amp; Wings</label>
+            <select id="px-spoiler" class="field-select" onchange="setPixelProp('spoiler', this.value)">
+              <option value="none" ${pixelConfig.spoiler === `none` ? `selected` : ``}>Wingless</option>
+              <option value="ducktail" ${pixelConfig.spoiler === `ducktail` ? `selected` : ``}>Ducktail Lip</option>
+              <option value="oem" ${pixelConfig.spoiler === `oem` ? `selected` : ``}>OEM Factory Wing</option>
+              <option value="gt" ${pixelConfig.spoiler === `gt` ? `selected` : ``}>GT Carbon Wing</option>
+              <option value="roof" ${pixelConfig.spoiler === `roof` ? `selected` : ``}>Hatch Roof Spoiler</option>
+            </select>
+          </div>
+          <div class="field-group" style="flex:1;">
+            <label class="field-label" for="px-stripe">Racing Stripes</label>
+            <select id="px-stripe" class="field-select" onchange="setPixelProp('stripe', this.value)">
+              <option value="none" ${pixelConfig.stripe === `none` ? `selected` : ``}>None</option>
+              <option value="dual" ${pixelConfig.stripe === `dual` ? `selected` : ``}>Track Nose Stripe</option>
+              <option value="side" ${pixelConfig.stripe === `side` ? `selected` : ``}>Side Pin-Stripe</option>
+              <option value="hood" ${pixelConfig.stripe === `hood` ? `selected` : ``}>Carbon Hood Contrast</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field-group" style="flex:1;">
+            <label class="field-label" for="px-decal">Decals &amp; Liveries</label>
+            <select id="px-decal" class="field-select" onchange="setPixelProp('decal', this.value)">
+              <option value="none" ${pixelConfig.decal === `none` ? `selected` : ``}>Clean Paint</option>
+              <option value="number" ${pixelConfig.decal === `number` ? `selected` : ``}>Track Door Number</option>
+              <option value="banner" ${pixelConfig.decal === `banner` ? `selected` : ``}>Windshield Banner</option>
+              <option value="tri" ${pixelConfig.decal === `tri` ? `selected` : ``}>Heritage Tri-Stripe</option>
+              <option value="topo" ${pixelConfig.decal === `topo` ? `selected` : ``}>Off-Road Graphic</option>
+            </select>
+          </div>
+          <div class="field-group" style="flex:1;">
+            <label class="field-label" for="px-tint">Window Tint</label>
+            <select id="px-tint" class="field-select" onchange="setPixelProp('tint', this.value)">
+              <option value="clear" ${pixelConfig.tint === `clear` ? `selected` : ``}>Clear OEM Glass</option>
+              <option value="light" ${pixelConfig.tint === `light` ? `selected` : ``}>50% Light Smoke</option>
+              <option value="dark" ${pixelConfig.tint === `dark` ? `selected` : ``}>20% Dark Tint</option>
+              <option value="limo" ${pixelConfig.tint === `limo` ? `selected` : ``}>5% Limo Black</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field-group" style="flex:1;">
+            <label class="field-label" for="px-lights">Headlights &amp; Taillights</label>
+            <select id="px-lights" class="field-select" onchange="setPixelProp('lights', this.value)">
+              <option value="oem" ${pixelConfig.lights === `oem` ? `selected` : ``}>OEM Halogen / Red</option>
+              <option value="yellow" ${pixelConfig.lights === `yellow` ? `selected` : ``}>JDM Yellow Fog</option>
+              <option value="led" ${pixelConfig.lights === `led` ? `selected` : ``}>Ice Blue LED</option>
+              <option value="smoked" ${pixelConfig.lights === `smoked` ? `selected` : ``}>Smoked Euro</option>
+            </select>
+          </div>
+          <div class="field-group" style="flex:1;">
+            <label class="field-label" for="px-exhaust">Exhaust</label>
+            <select id="px-exhaust" class="field-select" onchange="setPixelProp('exhaust', this.value)">
+              <option value="single" ${pixelConfig.exhaust === `single` ? `selected` : ``}>Single Tip</option>
+              <option value="dual" ${pixelConfig.exhaust === `dual` ? `selected` : ``}>Dual Exit</option>
+              <option value="quad" ${pixelConfig.exhaust === `quad` ? `selected` : ``}>Quad Diffuser</option>
+              <option value="blast" ${pixelConfig.exhaust === `blast` ? `selected` : ``}>Titanium Blast Pipe</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field-group" style="flex:1;">
+            <label class="field-label" for="px-rack">Roof Rack</label>
+            <select id="px-rack" class="field-select" onchange="setPixelProp('roofRack', this.value)">
+              <option value="none" ${pixelConfig.roofRack === `none` ? `selected` : ``}>None</option>
+              <option value="basket" ${pixelConfig.roofRack === `basket` ? `selected` : ``}>Overland Cargo Basket</option>
+              <option value="boards" ${pixelConfig.roofRack === `boards` ? `selected` : ``}>Ski / Board Rack</option>
+              <option value="lightbar" ${pixelConfig.roofRack === `lightbar` ? `selected` : ``}>Off-Road Light Bar</option>
+            </select>
+          </div>
+          <div class="field-group" style="flex:1;">
+            <label class="field-label" for="px-bg">Background</label>
+            <select id="px-bg" class="field-select" onchange="setPixelProp('background', this.value)">
+              ${PIXEL_BACKGROUNDS.map(b => `<option value="${b.id}" ${pixelConfig.background === b.id ? `selected` : ``}>${b.name}</option>`).join(``)}
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="stack-md">
+      <div class="section-head">
+        <div>
+          <span class="mono-label">SHOWROOM GALLERY</span>
+          <h2 class="section-title">Community Pixel Car Gallery (${appState.pixelGarages.length})</h2>
+        </div>
+        ${user ? `<button type="button" class="btn btn-secondary btn-sm" onclick="navigateTo('dashboard')">My Pixel Garage</button>` : ``}
+      </div>
+      <div class="card-grid">
+        ${appState.pixelGarages.map(pxItem => {
+          const owner = getUserById(pxItem.ownerId);
+          const tpl = VEHICLE_TEMPLATES.find(t => t.id === pxItem.templateId) || VEHICLE_TEMPLATES[0];
+          const liked = user && pxItem.likes.includes(user.id);
+          return `
+            <div class="build-card">
+              <canvas id="px-thumb-${pxItem.id}" style="width:100%;height:auto;aspect-ratio:16/9;image-rendering:pixelated;border-bottom:var(--rule);display:block;"></canvas>
+              <div class="build-body">
+                <span class="mono-label">${escapeHtml(tpl.name)}</span>
+                <h3 class="subhead">${escapeHtml(pxItem.vehicleName)}</h3>
+                <div style="font-size:0.85rem;color:var(--on-surface-variant);">
+                  Builder: <strong>${escapeHtml(owner.username)}</strong> · Plate: <span class="mono-label">${escapeHtml(pxItem.plateText)}</span>
+                </div>
+                <div class="row-wrap" style="margin-top:4px;">
+                  <span class="tag">${escapeHtml(pxItem.bodyKit)}</span>
+                  <span class="tag">${escapeHtml(pxItem.suspension)}</span>
+                  <span class="tag">${escapeHtml(pxItem.wheelSize)}"</span>
+                </div>
+                <div class="build-actions">
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="togglePixelLike('${pxItem.id}')">${liked ? `♥` : `♡`} ${pxItem.likes.length}</button>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="loadPixelPreset('${pxItem.id}')">Load in Studio</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join(``)}
+      </div>
+    </section>
+  `;
+}
+
+function setPixelProp(key, value, skipFullRerender) {
+  pixelUndoStack.push(JSON.parse(JSON.stringify(pixelConfig)));
+  if (pixelUndoStack.length > 25) pixelUndoStack.shift();
+  pixelConfig[key] = value;
+  const canvas = document.getElementById(`pixel-canvas`);
+  if (canvas) renderPixelCarOnCanvas(canvas, pixelConfig);
+  if (!skipFullRerender) renderAll();
+}
+
+function undoPixelChange() {
+  if (pixelUndoStack.length === 0) return;
+  pixelConfig = pixelUndoStack.pop();
+  renderAll();
+}
+
+function resetPixelConfig() {
+  pixelUndoStack.push(JSON.parse(JSON.stringify(pixelConfig)));
+  pixelConfig = {
+    vehicleName: `Club Spec S14`,
+    templateId: `silvia`,
+    bodyColor: `#d92638`,
+    wheelStyle: `6spoke`,
+    wheelColor: `#d4d4dc`,
+    wheelSize: `17`,
+    suspension: `lowered`,
+    spoiler: `gt`,
+    bodyKit: `widebody`,
+    stripe: `none`,
+    decal: `number`,
+    tint: `dark`,
+    lights: `oem`,
+    exhaust: `blast`,
+    roofRack: `none`,
+    background: `garage`,
+    plateText: `POTHOLE`
+  };
+  renderAll();
+  showToast(`Pixel studio reset to baseline configuration.`);
+}
+
+function savePixelCreation() {
+  const user = getCurrentUser();
+  if (!user) {
+    openAuthModal(`login`);
+    showToast(`Sign in or create an account to save to your Pixel Garage.`);
+    return;
+  }
+  const entry = Object.assign({}, pixelConfig, {
+    id: `px_${Date.now()}`,
+    ownerId: user.id,
+    likes: []
+  });
+  appState.pixelGarages.unshift(entry);
+  renderAll();
+  persistState();
+  showToast(`Saved "${entry.vehicleName}" to your Pixel Garage & Community Gallery!`);
+}
+
+function loadPixelPreset(id) {
+  const item = appState.pixelGarages.find(p => p.id === id);
+  if (!item) return;
+  pixelUndoStack.push(JSON.parse(JSON.stringify(pixelConfig)));
+  pixelConfig = Object.assign({}, item);
+  delete pixelConfig.id;
+  delete pixelConfig.ownerId;
+  delete pixelConfig.likes;
+  renderAll();
+  showToast(`Loaded "${item.vehicleName}" into studio.`);
+}
+
+function togglePixelLike(id) {
+  const user = getCurrentUser();
+  if (!user) { openAuthModal(`login`); return; }
+  const item = appState.pixelGarages.find(p => p.id === id);
+  if (!item) return;
+  const idx = item.likes.indexOf(user.id);
+  if (idx >= 0) item.likes.splice(idx, 1);
+  else item.likes.push(user.id);
+  renderAll();
+  persistState();
+}
+
+function downloadPixelPng() {
+  const canvas = document.getElementById(`pixel-canvas`);
+  if (!canvas) return;
+  const dataUrl = canvas.toDataURL(`image/png`);
+  const base64 = dataUrl.split(`,`)[1];
+  const fileSlug = (pixelConfig.vehicleName || `pixel_ride`).toLowerCase().replace(/[^a-z0-9]+/g, `_`) + `.png`;
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: base64,
+      contentType: `image/png`,
+      encoding: `base64`,
+      filename: fileSlug
+    });
+    showToast(`Exported ${fileSlug}`);
+  } else {
+    const a = document.createElement(`a`);
+    a.href = dataUrl;
+    a.download = fileSlug;
+    a.click();
+  }
+}
+
+function sharePixelCreation() {
+  const out = document.getElementById(`pixel-share-output`);
+  const tpl = VEHICLE_TEMPLATES.find(t => t.id === pixelConfig.templateId) || VEHICLE_TEMPLATES[0];
+  const summary = `POTHOLE SURFERS PIXEL BUILD — ${pixelConfig.vehicleName} (${tpl.name}) | Plate: ${pixelConfig.plateText} | Kit: ${pixelConfig.bodyKit} | Stance: ${pixelConfig.suspension} | Wheels: ${pixelConfig.wheelSize}" ${pixelConfig.wheelStyle}`;
+  if (out) {
+    out.style.display = `flex`;
+    out.innerHTML = `<div class="stack-sm"><strong>Shareable Build Card Summary</strong><code style="font-family:var(--font-label);font-size:0.82rem;">${escapeHtml(summary)}</code></div>`;
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(summary).catch(() => {});
+  }
+  showToast(`Build spec summary ready to share!`);
+}
+
+// --- 5. CAR COMPETITIONS ---
+function renderCompetitionsPage() {
+  const user = getCurrentUser();
+  const userVehicles = user ? appState.vehicles.filter(v => v.ownerId === user.id) : [];
+  const activeComp = appState.competitions.find(c => c.id === compSelectedId) || appState.competitions[0];
+
+  return `
+    <div class="section-head">
+      <div>
+        <span class="mono-label">FREE-ENTRY COMMUNITY SHOWCASE</span>
+        <h1 class="display-title">Car Competitions</h1>
+      </div>
+    </div>
+
+    <div class="notice-strip notice-warning" style="margin-bottom:var(--space-lg);">
+      <div>
+        <strong>Free-Entry Showcase Policy:</strong> All Pothole Surfers competitions are strictly free-entry community showcases. No entry fees are collected and no cash prizes are offered or implied. Winners earn featured homepage placement and digital club recognition.
+      </div>
+    </div>
+
+    <div class="row-wrap" style="margin-bottom:var(--space-lg);">
+      ${appState.competitions.map(c => `
+        <button type="button" class="btn ${c.id === activeComp.id ? `btn-primary` : `btn-secondary`} btn-sm" onclick="selectCompetition('${c.id}')">
+          ${escapeHtml(c.title)}
+        </button>
+      `).join(``)}
+    </div>
+
+    <div class="split-asymmetric">
+      <div class="layer stack-md">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-sm);">
+          <div>
+            <span class="mono-label">${escapeHtml(activeComp.category)}</span>
+            <h2 class="section-title">${escapeHtml(activeComp.title)}</h2>
+          </div>
+          <span class="tag ${activeComp.status === `Completed` ? `tag-green` : `tag-red`}">${escapeHtml(activeComp.status)}</span>
+        </div>
+
+        <p style="margin:0;color:var(--on-surface-variant);">${escapeHtml(activeComp.rules)}</p>
+        <div class="mono-label" style="color:var(--on-surface);">${escapeHtml(activeComp.winnerNote)}</div>
+
+        <div class="stack-sm">
+          ${activeComp.entries.map(ent => {
+            const v = appState.vehicles.find(item => item.id === ent.vehicleId);
+            if (!v) return ``;
+            const owner = getUserById(v.ownerId);
+            const voted = user && ent.votes.includes(user.id);
+            return `
+              <div class="layer-mid" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-md);">
+                <div>
+                  <strong>${escapeHtml(v.year)} ${escapeHtml(v.make)} ${escapeHtml(v.model)}</strong>
+                  <div class="mono-label">Builder: ${escapeHtml(owner.username)} · ${v.hp} HP · Votes: ${ent.votes.length}</div>
+                </div>
+                <div class="row-wrap">
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="openVehicleDetail('${v.id}')">Inspect Build</button>
+                  ${activeComp.status !== `Completed` ? `
+                    <button type="button" class="btn ${voted ? `btn-primary` : `btn-secondary`} btn-sm" onclick="voteCompetition('${activeComp.id}','${v.id}')">
+                      ${voted ? `Voted` : `Cast Free Vote`}
+                    </button>
+                  ` : ``}
+                </div>
+              </div>
+            `;
+          }).join(``)}
+        </div>
+      </div>
+
+      <div class="layer stack-md">
+        <span class="mono-label">ENTER THIS SHOWCASE</span>
+        <h3 class="subhead">Submit Your Vehicle</h3>
+        ${activeComp.status === `Completed` ? `
+          <p style="color:var(--on-surface-variant);">This competition has concluded. Select an open showcase tab to submit an entry.</p>
+        ` : !user ? `
+          <p style="color:var(--on-surface-variant);">Sign in to enter one of your garage builds for free.</p>
+          <button type="button" class="btn btn-primary" onclick="openAuthModal('login')">Sign In to Enter</button>
+        ` : userVehicles.length === 0 ? `
+          <p style="color:var(--on-surface-variant);">Upload a vehicle to your Member Garage first, then submit it here.</p>
+          <button type="button" class="btn btn-secondary" onclick="navigateTo('dashboard')">Go to My Garage</button>
+        ` : `
+          <div class="field-group">
+            <label class="field-label" for="comp-submit-vehicle">Select Your Build</label>
+            <select id="comp-submit-vehicle" class="field-select">
+              ${userVehicles.map(uv => `<option value="${uv.id}">${escapeHtml(uv.year)} ${escapeHtml(uv.make)} ${escapeHtml(uv.model)}</option>`).join(``)}
+            </select>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="submitVehicleToCompetition('${activeComp.id}')">Submit Free Entry</button>
+        `}
+      </div>
+    </div>
+  `;
+}
+
+function selectCompetition(id) { compSelectedId = id; renderAll(); }
+
+function voteCompetition(compId, vehicleId) {
+  const user = getCurrentUser();
+  if (!user) { openAuthModal(`login`); return; }
+  const comp = appState.competitions.find(c => c.id === compId);
+  if (!comp) return;
+  comp.entries.forEach(e => {
+    const idx = e.votes.indexOf(user.id);
+    if (idx >= 0) e.votes.splice(idx, 1);
+  });
+  const target = comp.entries.find(e => e.vehicleId === vehicleId);
+  if (target) target.votes.push(user.id);
+  renderAll();
+  persistState();
+  showToast(`Your community vote has been recorded.`);
+}
+
+function submitVehicleToCompetition(compId) {
+  const sel = document.getElementById(`comp-submit-vehicle`);
+  const comp = appState.competitions.find(c => c.id === compId);
+  if (!sel || !comp) return;
+  if (comp.entries.some(e => e.vehicleId === sel.value)) {
+    showToast(`That vehicle is already entered in this showcase.`);
+    return;
+  }
+  comp.entries.push({ vehicleId: sel.value, votes: [] });
+  renderAll();
+  persistState();
+  showToast(`Vehicle entered into ${comp.title}!`);
+}
+
+// --- 6. MEMBERSHIP ---
+function renderMembershipPage() {
+  const user = getCurrentUser();
+  return `
+    <div class="section-head">
+      <div>
+        <span class="mono-label">CLUB TIERS &amp; SUPPORTER STATUS</span>
+        <h1 class="display-title">Membership</h1>
+      </div>
+    </div>
+
+    <div class="notice-strip notice-warning" style="margin-bottom:var(--space-lg);">
+      <div>
+        <strong>Payment Setup Required Notice:</strong> Live payment processing (such as Stripe) is not yet configured in this standalone platform. No real charges are processed. Paid tiers clearly outline their planned benefits prior to future checkout activation.
+      </div>
+    </div>
+
+    <div class="card-grid">
+      ${MEMBERSHIP_TIERS.map(t => {
+        const isCurrent = user && user.tier === t.id;
+        return `
+          <div class="layer stack-md" style="${t.id === `founding` ? `border-top:3px solid var(--primary);` : ``}">
+            <div>
+              <span class="mono-label">${t.cadence}</span>
+              <h2 class="section-title" style="margin-top:4px;">${t.name}</h2>
+              <div class="key-value" style="color:var(--on-surface);">${t.price}</div>
+            </div>
+            <ul style="margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:6px;flex:1;">
+              ${t.perks.map(pk => `<li>${escapeHtml(pk)}</li>`).join(``)}
+            </ul>
+            <div style="border-top:var(--rule);padding-top:var(--space-md);">
+              ${isCurrent ? `
+                <span class="tag tag-green">Current Tier on Your Account</span>
+              ` : t.id === `free` ? `
+                <button type="button" class="btn btn-secondary" style="width:100%;" onclick="${user ? `selectFreeTier()` : `openAuthModal('register')`}">
+                  ${user ? `Switch to Free Community` : `Join Free Community`}
+                </button>
+              ` : `
+                <button type="button" class="btn btn-primary" style="width:100%;" onclick="previewPaidMembership('${t.id}')">
+                  Payment Setup Required — View Details
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join(``)}
+    </div>
+    <div id="membership-status-box" style="margin-top:var(--space-lg);"></div>
+  `;
+}
+
+function selectFreeTier() {
+  const user = getCurrentUser();
+  if (!user) return;
+  user.tier = `free`;
+  renderAll();
+  persistState();
+  showToast(`Account set to Free Community tier.`);
+}
+
+function previewPaidMembership(tierId) {
+  const box = document.getElementById(`membership-status-box`);
+  const tier = MEMBERSHIP_TIERS.find(t => t.id === tierId);
+  if (!box || !tier) return;
+  box.innerHTML = `
+    <div class="notice-strip">
+      <div class="stack-sm">
+        <strong>${tier.name} (${tier.price}) — Billing Integration Pending</strong>
+        <p style="margin:0;color:var(--on-surface-variant);">
+          To activate live ${tier.name} upgrades, connect a verified payment gateway (e.g., Stripe Checkout) and webhook handler. We do not simulate or fake completed payments. For Founding Member ($49.99 one-time), the physical decal &amp; patch pack will ship only once shop fulfillment is connected.
+        </p>
+      </div>
+    </div>
+  `;
+}
+
+// --- 7. PARTNER DISCOUNTS ---
+function renderPartnersPage() {
+  const cats = [`All`, `Automotive Parts`, `Tire and Wheel`, `Performance Shop`, `Detailing`, `Apparel`, `Accessories and Equipment`];
+  const user = getCurrentUser();
+  const hasPremium = user && (user.tier === `premium` || user.tier === `founding`);
+  const items = appState.partners.filter(p => partnerCategoryFilter === `All` || p.category === partnerCategoryFilter);
+
+  return `
+    <div class="section-head">
+      <div>
+        <span class="mono-label">AUTOMOTIVE BUSINESS DIRECTORY</span>
+        <h1 class="display-title">Partner Discounts</h1>
+      </div>
+      ${user && user.role === `admin` ? `<button type="button" class="btn btn-primary btn-sm" onclick="navigateTo('admin')">Manage Partners in Admin</button>` : ``}
+    </div>
+
+    <div class="notice-strip" style="margin-bottom:var(--space-lg);">
+      <div>
+        <strong>Partner Onboarding Status:</strong> Real partner businesses and active discount codes are added exclusively through the Admin Console once formal partner agreements are signed. Slots below show the live directory structure.
+      </div>
+    </div>
+
+    <div class="row-wrap" style="margin-bottom:var(--space-lg);">
+      ${cats.map(c => `
+        <button type="button" class="btn ${partnerCategoryFilter === c ? `btn-primary` : `btn-secondary`} btn-sm" onclick="setPartnerCat('${c}')">${c}</button>
+      `).join(``)}
+    </div>
+
+    <div class="card-grid">
+      ${items.map(p => `
+        <article class="layer stack-sm">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="tag">${escapeHtml(p.category)}</span>
+            ${p.premiumOnly ? `<span class="tag tag-red">Premium Tier</span>` : `<span class="tag tag-green">All Members</span>`}
+          </div>
+          <h3 class="subhead">${escapeHtml(p.name)}</h3>
+          <p style="margin:0;font-size:0.88rem;color:var(--on-surface-variant);">${escapeHtml(p.description)}</p>
+          <div class="layer-mid" style="margin-top:auto;">
+            <div class="mono-label">DISCOUNT: ${escapeHtml(p.discountInfo)}</div>
+            <div class="mono-label" style="color:var(--on-surface);margin-top:4px;">
+              CODE: ${p.premiumOnly && !hasPremium ? `LOCKED (SURFER PREMIUM REQUIRED)` : escapeHtml(p.code)}
+            </div>
+            <div style="font-size:0.8rem;color:var(--on-surface-variant);margin-top:4px;">Website: ${escapeHtml(p.website)}</div>
+          </div>
+        </article>
+      `).join(``)}
+    </div>
+  `;
+}
+function setPartnerCat(c) { partnerCategoryFilter = c; renderAll(); }
+
+// --- 8. SHOP ---
+function renderShopPage() {
+  const cats = [`All`, `Hoodies`, `T-Shirts`, `Hats`, `Stickers`, `Vinyl Decals`, `Banners`, `Accessories`];
+  const items = appState.shopItems.filter(i => shopCategoryFilter === `All` || i.category === shopCategoryFilter);
+
+  return `
+    <div class="section-head">
+      <div>
+        <span class="mono-label">CLUB APPAREL &amp; GEAR</span>
+        <h1 class="display-title">Pothole Surfers Shop</h1>
+      </div>
+      <span class="tag tag-amber">Cart Items: ${appState.cart.length}</span>
+    </div>
+
+    <div class="notice-strip notice-warning" style="margin-bottom:var(--space-lg);">
+      <div>
+        <strong>Storefront Preview:</strong> Merchandise items below are placeholder catalog entries awaiting live inventory and payment gateway setup. Checkout does not process real orders or charges.
+      </div>
+    </div>
+
+    <div class="row-wrap" style="margin-bottom:var(--space-lg);">
+      ${cats.map(c => `
+        <button type="button" class="btn ${shopCategoryFilter === c ? `btn-primary` : `btn-secondary`} btn-sm" onclick="setShopCat('${c}')">${c}</button>
+      `).join(``)}
+    </div>
+
+    <div class="split-asymmetric">
+      <div class="card-grid">
+        ${items.map(it => `
+          <div class="layer stack-sm">
+            <span class="mono-label">${escapeHtml(it.category)}</span>
+            <h3 class="subhead">${escapeHtml(it.name)}</h3>
+            <div class="key-value" style="font-size:1.35rem;">${escapeHtml(it.price)}</div>
+            <span class="tag">${escapeHtml(it.status)}</span>
+            <button type="button" class="btn btn-secondary btn-sm" style="margin-top:auto;" onclick="addToCart('${it.id}')">Add to Bag Preview</button>
+          </div>
+        `).join(``)}
+      </div>
+
+      <aside class="layer stack-md">
+        <span class="mono-label">BAG PREVIEW</span>
+        <h2 class="section-title">Order Summary</h2>
+        ${appState.cart.length === 0 ? `
+          <p style="color:var(--on-surface-variant);margin:0;">Your preview bag is empty.</p>
+        ` : `
+          <div class="stack-sm">
+            ${appState.cart.map((cid, idx) => {
+              const item = appState.shopItems.find(x => x.id === cid);
+              if (!item) return ``;
+              return `
+                <div class="layer-mid" style="display:flex;justify-content:space-between;align-items:center;">
+                  <div>
+                    <div style="font-size:0.88rem;font-weight:500;">${escapeHtml(item.name)}</div>
+                    <div class="mono-label">${escapeHtml(item.price)}</div>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="removeFromCart(${idx})">Remove</button>
+                </div>
+              `;
+            }).join(``)}
+          </div>
+          <div class="notice-strip">
+            <span style="font-size:0.85rem;">Live checkout requires connected payment &amp; shipping fulfillment. No order has been placed.</span>
+          </div>
+        `}
+      </aside>
+    </div>
+  `;
+}
+
+function setShopCat(c) { shopCategoryFilter = c; renderAll(); }
+function addToCart(id) { appState.cart.push(id); renderAll(); persistState(); showToast(`Added placeholder item to bag preview.`); }
+function removeFromCart(idx) { appState.cart.splice(idx, 1); renderAll(); persistState(); }
+
+// --- 9. ABOUT & 10. CONTACT ---
+function renderAboutPage() {
+  return `
+    <div class="section-head">
+      <div>
+        <span class="mono-label">BRAND &amp; MISSION</span>
+        <h1 class="display-title">About Pothole Surfers</h1>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="layer stack-md">
+        <h2 class="section-title">Built For Every Enthusiast</h2>
+        <p class="prose-limit" style="margin:0;">
+          Car culture thrives where real people drive, wrench, and share what they learn. Pothole Surfers exists to connect daily commuters, budget builders, track-day regulars, overland explorers, and 16-bit automotive artists under one clean, distraction-free roof.
+        </p>
+        <p class="prose-limit" style="margin:0;">
+          No algorithm burying wrench logs, no elitism based on build cost—just well-documented garages, respectful feedback, creative pixel rides, and grassroots events.
+        </p>
+      </div>
+      <div class="layer stack-sm">
+        <span class="mono-label">PLATFORM ROADMAP</span>
+        <h2 class="section-title">Phased Growth</h2>
+        <div class="layer-mid"><strong>Stage 1–3 Live:</strong> Branding, responsive multi-page community, member garages, vehicle CRUD, comments, and full 16-bit Pixel Car Creator.</div>
+        <div class="layer-mid"><strong>Stage 4–5 Ready:</strong> Membership tiers, Partner Discounts directory, Free-Entry Competitions, Shop catalog, and Admin Console—awaiting external payment &amp; fulfillment API keys before live transactions.</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderContactPage() {
+  return `
+    <div class="section-head">
+      <div>
+        <span class="mono-label">GET IN TOUCH</span>
+        <h1 class="display-title">Contact Pothole Surfers</h1>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="layer stack-md">
+        <h2 class="section-title">Send a Message</h2>
+        <div class="field-group">
+          <label class="field-label" for="contact-name">Your Name</label>
+          <input type="text" id="contact-name" class="field-input" placeholder="Driver name">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="contact-email">Email Address</label>
+          <input type="email" id="contact-email" class="field-input" placeholder="you@example.com">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="contact-topic">Inquiry Topic</label>
+          <select id="contact-topic" class="field-select">
+            <option value="General Community">General Community</option>
+            <option value="Partner Discount Inquiry">Partner Discount Inquiry</option>
+            <option value="Featured Build Nomination">Featured Build Nomination</option>
+            <option value="Competition Question">Competition Question</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="contact-msg">Message</label>
+          <textarea id="contact-msg" class="field-textarea" placeholder="How can our team help?"></textarea>
+        </div>
+        <div id="contact-feedback"></div>
+        <button type="button" class="btn btn-primary" onclick="submitContactForm()">Record Message</button>
+      </div>
+
+      <div class="layer stack-md">
+        <span class="mono-label">DIRECT CHANNELS</span>
+        <h2 class="section-title">Club Desk</h2>
+        <p style="margin:0;color:var(--on-surface-variant);">
+          Email: garage@potholesurfers.example.com<br>
+          Partnerships: partners@potholesurfers.example.com
+        </p>
+        <div class="mono-label" style="margin-top:var(--space-md);">RECENT RECORDED INQUIRIES (${appState.contactSubmissions.length})</div>
+        <div class="stack-sm">
+          ${appState.contactSubmissions.length === 0 ? `<span style="color:var(--on-surface-variant);">No inquiries submitted in this session yet.</span>` : appState.contactSubmissions.map(s => `
+            <div class="layer-mid">
+              <div class="mono-label">${escapeHtml(s.topic)} · ${escapeHtml(s.name)}</div>
+              <div style="font-size:0.86rem;">${escapeHtml(s.message)}</div>
+            </div>
+          `).join(``)}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function submitContactForm() {
+  const n = document.getElementById(`contact-name`);
+  const e = document.getElementById(`contact-email`);
+  const t = document.getElementById(`contact-topic`);
+  const m = document.getElementById(`contact-msg`);
+  const fb = document.getElementById(`contact-feedback`);
+  if (!n || !e || !t || !m || !fb) return;
+
+  if (!n.value.trim() || !e.value.includes(`@`) || m.value.trim().length < 5) {
+    fb.innerHTML = `<span style="color:var(--error);">Please enter your name, a valid email, and a message of at least 5 characters.</span>`;
+    return;
+  }
+  appState.contactSubmissions.unshift({
+    name: n.value.trim(),
+    email: e.value.trim(),
+    topic: t.value,
+    message: m.value.trim()
+  });
+  renderAll();
+  persistState();
+  showToast(`Inquiry saved to club log (email relay not yet connected).`);
+}
+
+// --- MEMBER DASHBOARD ---
+function renderDashboardPage() {
+  const user = getCurrentUser();
+  if (!user) {
+    return `
+      <div class="layer stack-md">
+        <h1 class="display-title">Member Dashboard</h1>
+        <p style="margin:0;color:var(--on-surface-variant);">Sign in or create an account to manage your profile, vehicle builds, favorites, and Pixel Garage.</p>
+        <div class="row-wrap">
+          <button type="button" class="btn btn-primary" onclick="openAuthModal('login')">Sign In</button>
+          <button type="button" class="btn btn-secondary" onclick="openAuthModal('register')">Create Account</button>
+        </div>
+      </div>
+    `;
+  }
+
+  const myVehicles = appState.vehicles.filter(v => v.ownerId === user.id);
+  const mySaved = appState.vehicles.filter(v => v.saves.includes(user.id));
+  const myPixels = appState.pixelGarages.filter(p => p.ownerId === user.id);
+  const editV = editingVehicleId ? myVehicles.find(v => v.id === editingVehicleId) : null;
+
+  return `
+    <div class="section-head">
+      <div>
+        <span class="mono-label">PERSONAL GARAGE &amp; PROFILE</span>
+        <h1 class="display-title">${escapeHtml(user.username)}'s Dashboard</h1>
+      </div>
+      <div class="row-wrap">
+        ${tierBadgeHtml(user.tier)}
+        <button type="button" class="btn btn-secondary btn-sm" onclick="navigateTo('pixel')">Open Pixel Studio</button>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-bottom:var(--space-xl);">
+      <div class="layer stack-md">
+        <h2 class="section-title">Edit Driver Profile</h2>
+        <div class="form-row">
+          <div class="field-group" style="flex:1;">
+            <label class="field-label" for="prof-loc">Location</label>
+            <input type="text" id="prof-loc" class="field-input" value="${escapeHtml(user.location)}">
+          </div>
+          <div class="field-group" style="flex:1;">
+            <label class="field-label" for="prof-color">Emblem Color</label>
+            <select id="prof-color" class="field-select">
+              <option value="#d92638" ${user.avatarColor === `#d92638` ? `selected` : ``}>Motorsport Red</option>
+              <option value="#2fb36a" ${user.avatarColor === `#2fb36a` ? `selected` : ``}>Track Green</option>
+              <option value="#e5a93c" ${user.avatarColor === `#e5a93c` ? `selected` : ``}>Rally Amber</option>
+              <option value="#3b82f6" ${user.avatarColor === `#3b82f6` ? `selected` : ``}>Blueprint Blue</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="prof-bio">Driver Bio</label>
+          <textarea id="prof-bio" class="field-textarea">${escapeHtml(user.bio)}</textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="prof-avatar-upload">Upload Profile Picture (Session Preview)</label>
+          <input type="file" id="prof-avatar-upload" accept="image/*" class="field-input" onchange="handleSessionPhotoSelect('avatar', '${user.id}', this)">
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="saveProfileEdits()">Save Profile</button>
+      </div>
+
+      <div class="layer stack-md">
+        <h2 class="section-title">${editV ? `Edit Vehicle` : `Add Vehicle to Garage`}</h2>
+        <div class="form-row">
+          <div class="field-group" style="width:95px;">
+            <label class="field-label" for="veh-year">Year</label>
+            <input type="number" id="veh-year" class="field-input" value="${editV ? editV.year : 2006}">
+          </div>
+          <div class="field-group" style="flex:1;">
+            <label class="field-label" for="veh-make">Make</label>
+            <input type="text" id="veh-make" class="field-input" value="${editV ? escapeHtml(editV.make) : ``}" placeholder="Honda">
+          </div>
+          <div class="field-group" style="flex:1;">
+            <label class="field-label" for="veh-model">Model</label>
+            <input type="text" id="veh-model" class="field-input" value="${editV ? escapeHtml(editV.model) : ``}" placeholder="S2000">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field-group" style="flex:1;">
+            <label class="field-label" for="veh-cat">Category</label>
+            <select id="veh-cat" class="field-select">
+              <option value="Street / Drift" ${editV && editV.category === `Street / Drift` ? `selected` : ``}>Street / Drift</option>
+              <option value="Rally / Track" ${editV && editV.category === `Rally / Track` ? `selected` : ``}>Rally / Track</option>
+              <option value="Off-Road" ${editV && editV.category === `Off-Road` ? `selected` : ``}>Off-Road</option>
+              <option value="Budget / Classic" ${editV && editV.category === `Budget / Classic` ? `selected` : ``}>Budget / Classic</option>
+            </select>
+          </div>
+          <div class="field-group" style="width:110px;">
+            <label class="field-label" for="veh-hp">Horsepower</label>
+            <input type="number" id="veh-hp" class="field-input" value="${editV ? editV.hp : 240}">
+          </div>
+          <div class="field-group" style="flex:1;">
+            <label class="field-label" for="veh-body">Silhouette &amp; Color</label>
+            <select id="veh-body" class="field-select">
+              <option value="coupe_sleek" ${editV && editV.bodyStyle === `coupe_sleek` ? `selected` : ``}>Sport Coupe</option>
+              <option value="sedan_rally" ${editV && editV.bodyStyle === `sedan_rally` ? `selected` : ``}>Sport Sedan</option>
+              <option value="hatch_compact" ${editV && editV.bodyStyle === `hatch_compact` ? `selected` : ``}>Hatchback</option>
+              <option value="truck" ${editV && editV.bodyStyle === `truck` ? `selected` : ``}>Truck / 4x4</option>
+              <option value="roadster" ${editV && editV.bodyStyle === `roadster` ? `selected` : ``}>Roadster</option>
+              <option value="rear_engine" ${editV && editV.bodyStyle === `rear_engine` ? `selected` : ``}>GT Rear-Engine</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="veh-color">Paint Color</label>
+          <select id="veh-color" class="field-select">
+            ${PIXEL_COLORS.map(c => `<option value="${c}" ${editV && editV.color === c ? `selected` : ``}>${c}</option>`).join(``)}
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="veh-mods">Modifications (comma separated)</label>
+          <input type="text" id="veh-mods" class="field-input" value="${editV ? escapeHtml(editV.mods.join(`, `)) : ``}" placeholder="Coilovers, Catback exhaust, Intake">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="veh-desc">Build Description</label>
+          <textarea id="veh-desc" class="field-textarea" placeholder="Story behind the build…">${editV ? escapeHtml(editV.description) : ``}</textarea>
+        </div>
+        <div class="row-wrap">
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveVehicleForm()">${editV ? `Update Build` : `Publish Vehicle`}</button>
+          ${editV ? `<button type="button" class="btn btn-ghost btn-sm" onclick="cancelVehicleEdit()">Cancel Edit</button>` : ``}
+        </div>
+      </div>
+    </div>
+
+    <section class="stack-md" style="margin-bottom:var(--space-xl);">
+      <h2 class="section-title">My Garage Vehicles (${myVehicles.length})</h2>
+      ${myVehicles.length === 0 ? `<div class="layer">You have not added any vehicles yet.</div>` : `
+        <div class="card-grid">
+          ${myVehicles.map(v => `
+            <div class="layer stack-sm">
+              ${renderVehicleSvg(v.bodyStyle, v.color, `${v.year} ${v.make}`)}
+              <strong>${escapeHtml(v.year)} ${escapeHtml(v.make)} ${escapeHtml(v.model)}</strong>
+              <span class="mono-label">${v.hp} HP · ${v.likes.length} Likes</span>
+              <div class="field-group">
+                <label class="field-label" for="veh-photo-${v.id}">Attach Vehicle Photo (Session)</label>
+                <input type="file" id="veh-photo-${v.id}" accept="image/*" class="field-input" onchange="handleSessionPhotoSelect('vehicle', '${v.id}', this)">
+              </div>
+              <div class="row-wrap">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="openVehicleDetail('${v.id}')">View</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="startVehicleEdit('${v.id}')">Edit</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteMyVehicle(this, '${v.id}')">Delete</button>
+              </div>
+            </div>
+          `).join(``)}
+        </div>
+      `}
+    </section>
+
+    <section class="two-col">
+      <div class="layer stack-sm">
+        <h2 class="section-title">My Pixel Garage (${myPixels.length})</h2>
+        ${myPixels.length === 0 ? `<p style="color:var(--on-surface-variant);">Create a 16-bit ride in the Pixel Car Creator to save it here.</p>` : myPixels.map(p => `
+          <div class="layer-mid" style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+            <div style="display:flex;align-items:center;gap:var(--space-sm);">
+              <canvas id="dash-px-thumb-${p.id}" style="width:96px;height:54px;image-rendering:pixelated;border:var(--rule);flex-shrink:0;"></canvas>
+              <div>
+                <strong>${escapeHtml(p.vehicleName)}</strong>
+                <div class="mono-label">Plate: ${escapeHtml(p.plateText)}</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="navigateTo('pixel');loadPixelPreset('${p.id}')">Open</button>
+          </div>
+        `).join(``)}
+      </div>
+      <div class="layer stack-sm">
+        <h2 class="section-title">Saved Favorite Builds (${mySaved.length})</h2>
+        ${mySaved.length === 0 ? `<p style="color:var(--on-surface-variant);">Bookmark builds in the Community Garage to collect inspiration here.</p>` : mySaved.map(s => `
+          <div class="layer-mid" style="display:flex;justify-content:space-between;align-items:center;">
+            <span>${escapeHtml(s.year)} ${escapeHtml(s.make)} ${escapeHtml(s.model)}</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openVehicleDetail('${s.id}')">Open</button>
+          </div>
+        `).join(``)}
+      </div>
+    </section>
+  `;
+}
+
+function saveProfileEdits() {
+  const user = getCurrentUser();
+  if (!user) return;
+  const loc = document.getElementById(`prof-loc`);
+  const col = document.getElementById(`prof-color`);
+  const bio = document.getElementById(`prof-bio`);
+  if (loc) user.location = loc.value.trim();
+  if (col) user.avatarColor = col.value;
+  if (bio) user.bio = bio.value.trim();
+  renderAll();
+  persistState();
+  showToast(`Profile updated.`);
+}
+
+function startVehicleEdit(id) { editingVehicleId = id; renderAll(); }
+function cancelVehicleEdit() { editingVehicleId = null; renderAll(); }
+
+function saveVehicleForm() {
+  const user = getCurrentUser();
+  if (!user) return;
+  const y = parseInt((document.getElementById(`veh-year`) || {}).value, 10) || 2005;
+  const make = ((document.getElementById(`veh-make`) || {}).value || ``).trim();
+  const model = ((document.getElementById(`veh-model`) || {}).value || ``).trim();
+  const cat = (document.getElementById(`veh-cat`) || {}).value || `Street / Drift`;
+  const hp = parseInt((document.getElementById(`veh-hp`) || {}).value, 10) || 200;
+  const bodyStyle = (document.getElementById(`veh-body`) || {}).value || `coupe_sleek`;
+  const color = (document.getElementById(`veh-color`) || {}).value || `#d92638`;
+  const modsRaw = ((document.getElementById(`veh-mods`) || {}).value || ``).split(`,`).map(s => s.trim()).filter(Boolean);
+  const desc = ((document.getElementById(`veh-desc`) || {}).value || ``).trim();
+
+  if (!make || !model) { showToast(`Please provide both Make and Model.`); return; }
+
+  if (editingVehicleId) {
+    const target = appState.vehicles.find(v => v.id === editingVehicleId && v.ownerId === user.id);
+    if (target) {
+      target.year = y; target.make = make; target.model = model;
+      target.category = cat; target.hp = hp; target.bodyStyle = bodyStyle;
+      target.color = color; target.mods = modsRaw; target.description = desc;
+    }
+    editingVehicleId = null;
+    showToast(`Vehicle build updated.`);
+  } else {
+    appState.vehicles.unshift({
+      id: `v_${Date.now()}`,
+      ownerId: user.id,
+      year: y, make: make, model: model, category: cat, hp: hp,
+      bodyStyle: bodyStyle, color: color,
+      mods: modsRaw.length ? modsRaw : [`Stock baseline`],
+      description: desc || `Community garage build.`,
+      featured: false, featuredRequested: false,
+      likes: [], saves: [], comments: []
+    });
+    showToast(`Published ${y} ${make} ${model} to your garage!`);
+  }
+  renderAll();
+  persistState();
+}
+
+function deleteMyVehicle(btn, id) {
+  const user = getCurrentUser();
+  if (!user) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Confirm Delete`;
+    return;
+  }
+  appState.vehicles = appState.vehicles.filter(v => !(v.id === id && v.ownerId === user.id));
+  renderAll();
+  persistState();
+  showToast(`Vehicle submission deleted.`);
+}
+
+// --- ADMIN DASHBOARD ---
+function renderAdminPage() {
+  const user = getCurrentUser();
+  if (!user || user.role !== `admin`) {
+    return `
+      <div class="layer stack-md">
+        <span class="mono-label">RESTRICTED ACCESS</span>
+        <h1 class="display-title">Administrator Console</h1>
+        <p style="margin:0;color:var(--on-surface-variant);">
+          Only authorized administrators may access moderation, featured curation, partner management, and homepage editing.
+        </p>
+        <div>
+          <button type="button" class="btn btn-secondary" onclick="openAuthModal('login')">Sign In as Authorized Admin</button>
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="section-head">
+      <div>
+        <span class="mono-label">AUTHORIZED STEWARD ACCESS</span>
+        <h1 class="display-title">Administrator Dashboard</h1>
+      </div>
+    </div>
+
+    <div class="kpi-strip" style="margin-bottom:var(--space-xl);">
+      <div class="key-tile"><div class="mono-label">TOTAL MEMBERS</div><div class="key-value">${appState.users.length}</div></div>
+      <div class="key-tile"><div class="mono-label">GARAGE VEHICLES</div><div class="key-value">${appState.vehicles.length}</div></div>
+      <div class="key-tile"><div class="mono-label">PIXEL CREATIONS</div><div class="key-value">${appState.pixelGarages.length}</div></div>
+      <div class="key-tile"><div class="mono-label">PARTNER SLOTS</div><div class="key-value">${appState.partners.length}</div></div>
+    </div>
+
+    <div class="two-col" style="margin-bottom:var(--space-xl);">
+      <div class="layer stack-md">
+        <h2 class="section-title">Edit Homepage Content</h2>
+        <div class="field-group">
+          <label class="field-label" for="adm-headline">Homepage Headline</label>
+          <input type="text" id="adm-headline" class="field-input" value="${escapeHtml(appState.homepageConfig.headline)}">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="adm-sub">Subtitle</label>
+          <input type="text" id="adm-sub" class="field-input" value="${escapeHtml(appState.homepageConfig.subtitle)}">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="adm-ann">Announcement Banner</label>
+          <textarea id="adm-ann" class="field-textarea">${escapeHtml(appState.homepageConfig.announcement)}</textarea>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="adminSaveHomepage()">Update Homepage</button>
+      </div>
+
+      <div class="layer stack-md">
+        <h2 class="section-title">Add Partner &amp; Discount Code</h2>
+        <div class="form-row">
+          <div class="field-group" style="flex:1;">
+            <label class="field-label" for="adm-pname">Business Name</label>
+            <input type="text" id="adm-pname" class="field-input" placeholder="Verified Partner Co.">
+          </div>
+          <div class="field-group" style="flex:1;">
+            <label class="field-label" for="adm-pcat">Category</label>
+            <select id="adm-pcat" class="field-select">
+              <option value="Automotive Parts">Automotive Parts</option>
+              <option value="Tire and Wheel">Tire and Wheel</option>
+              <option value="Performance Shop">Performance Shop</option>
+              <option value="Detailing">Detailing</option>
+              <option value="Apparel">Apparel</option>
+              <option value="Accessories and Equipment">Accessories and Equipment</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field-group" style="flex:1;">
+            <label class="field-label" for="adm-pinfo">Discount Info</label>
+            <input type="text" id="adm-pinfo" class="field-input" placeholder="e.g. 10% Off Club Order">
+          </div>
+          <div class="field-group" style="flex:1;">
+            <label class="field-label" for="adm-pcode">Discount Code</label>
+            <input type="text" id="adm-pcode" class="field-input" placeholder="CLUBCODE10">
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="adminAddPartner()">Add Partner Listing</button>
+      </div>
+    </div>
+
+    <section class="layer stack-md" style="margin-bottom:var(--space-xl);">
+      <h2 class="section-title">Vehicle Submissions &amp; Featured Curation</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Vehicle</th><th>Owner</th><th>Category</th><th>Status</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            ${appState.vehicles.map(v => {
+              const owner = getUserById(v.ownerId);
+              return `
+                <tr>
+                  <td><strong>${escapeHtml(v.year)} ${escapeHtml(v.make)} ${escapeHtml(v.model)}</strong></td>
+                  <td>${escapeHtml(owner.username)}</td>
+                  <td>${escapeHtml(v.category)}</td>
+                  <td>${v.featured ? `<span class="tag tag-red">Featured</span>` : v.featuredRequested ? `<span class="tag tag-amber">Requested</span>` : `Standard`}</td>
+                  <td>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="adminToggleFeatured('${v.id}')">
+                      ${v.featured ? `Unfeature` : `Feature Build`}
+                    </button>
+                  </td>
+                </tr>
+              `;
+            }).join(``)}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="layer stack-md" style="margin-bottom:var(--space-xl);">
+      <h2 class="section-title">Manage Registered Users</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Username</th><th>Location</th><th>Role</th><th>Tier</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            ${appState.users.map(u => `
+              <tr>
+                <td><strong>${escapeHtml(u.username)}</strong></td>
+                <td>${escapeHtml(u.location)}</td>
+                <td>${escapeHtml(u.role)}</td>
+                <td>${tierBadgeHtml(u.tier)}</td>
+                <td>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="adminCycleTier('${u.id}')">Cycle Tier</button>
+                </td>
+              </tr>
+            `).join(``)}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="two-col" style="margin-bottom:var(--space-xl);">
+      <section class="layer stack-md">
+        <h2 class="section-title">Manage Comments</h2>
+        ${(() => {
+          const allComments = [];
+          appState.vehicles.forEach(v => {
+            v.comments.forEach(c => allComments.push({ vid: v.id, vName: `${v.year} ${v.make} ${v.model}`, c }));
+          });
+          if (allComments.length === 0) return `<p style="color:var(--on-surface-variant);margin:0;">No community comments to moderate.</p>`;
+          return allComments.map(item => {
+            const cu = getUserById(item.c.userId);
+            return `
+              <div class="layer-mid" style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+                <div>
+                  <div class="mono-label">${escapeHtml(cu.username)} on ${escapeHtml(item.vName)}</div>
+                  <div style="font-size:0.86rem;">${escapeHtml(item.c.text)}</div>
+                </div>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteVehicleComment('${item.vid}','${item.c.id}')">Remove</button>
+              </div>
+            `;
+          }).join(``);
+        })()}
+      </section>
+
+      <section class="layer stack-md">
+        <h2 class="section-title">Website Analytics Overview</h2>
+        ${(() => {
+          const cats = [`Street / Drift`, `Rally / Track`, `Off-Road`, `Budget / Classic`];
+          const maxC = Math.max(1, ...cats.map(cat => appState.vehicles.filter(v => v.category === cat).length));
+          const totalComments = appState.vehicles.reduce((s, v) => s + v.comments.length, 0);
+          const totalLikes = appState.vehicles.reduce((s, v) => s + v.likes.length, 0);
+          return `
+            <div class="kpi-strip">
+              <div class="key-tile"><div class="mono-label">TOTAL LIKES</div><div class="key-value">${totalLikes}</div></div>
+              <div class="key-tile"><div class="mono-label">COMMENTS</div><div class="key-value">${totalComments}</div></div>
+            </div>
+            <div class="stack-sm">
+              ${cats.map(cat => {
+                const count = appState.vehicles.filter(v => v.category === cat).length;
+                const pct = Math.round((count / maxC) * 100);
+                return `
+                  <div>
+                    <div style="display:flex;justify-content:space-between;font-size:0.84rem;">
+                      <span>${cat}</span><span class="mono-label">${count} builds</span>
+                    </div>
+                    <div style="height:8px;background:var(--surface-container-high);margin-top:4px;">
+                      <div style="height:100%;width:${pct}%;background:var(--primary);"></div>
+                    </div>
+                  </div>
+                `;
+              }).join(``)}
+            </div>
+          `;
+        })()}
+      </section>
+    </div>
+
+    <div class="two-col">
+      <section class="layer stack-md">
+        <h2 class="section-title">Manage Free-Entry Competitions</h2>
+        <div class="form-row">
+          <div class="field-group" style="flex:1;">
+            <label class="field-label" for="adm-comp-title">New Showcase Title</label>
+            <input type="text" id="adm-comp-title" class="field-input" placeholder="e.g. Summer Track Spec Showcase">
+          </div>
+          <div class="field-group" style="flex:1;">
+            <label class="field-label" for="adm-comp-cat">Category</label>
+            <input type="text" id="adm-comp-cat" class="field-input" placeholder="Track & Time Attack">
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="adminAddCompetition()">Create Free-Entry Competition</button>
+        <div class="stack-sm">
+          ${appState.competitions.map(c => `
+            <div class="layer-mid" style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+              <div>
+                <strong>${escapeHtml(c.title)}</strong>
+                <div class="mono-label">${escapeHtml(c.status)} · ${c.entries.length} entries</div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="adminToggleCompStatus('${c.id}')">
+                ${c.status === `Completed` ? `Reopen` : `Conclude`}
+              </button>
+            </div>
+          `).join(``)}
+        </div>
+      </section>
+
+      <section class="layer stack-md">
+        <h2 class="section-title">Manage Shop Merchandise</h2>
+        <div class="form-row">
+          <div class="field-group" style="flex:1;">
+            <label class="field-label" for="adm-merch-name">Product Name</label>
+            <input type="text" id="adm-merch-name" class="field-input" placeholder="Club Pit Jacket">
+          </div>
+          <div class="field-group" style="width:110px;">
+            <label class="field-label" for="adm-merch-price">Price</label>
+            <input type="text" id="adm-merch-price" class="field-input" placeholder="$78.00">
+          </div>
+          <div class="field-group" style="flex:1;">
+            <label class="field-label" for="adm-merch-cat">Category</label>
+            <select id="adm-merch-cat" class="field-select">
+              <option value="Hoodies">Hoodies</option>
+              <option value="T-Shirts">T-Shirts</option>
+              <option value="Hats">Hats</option>
+              <option value="Stickers">Stickers</option>
+              <option value="Vinyl Decals">Vinyl Decals</option>
+              <option value="Banners">Banners</option>
+              <option value="Accessories">Accessories</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="adminAddMerch()">Add Placeholder Item</button>
+        <div class="stack-sm">
+          ${appState.shopItems.map(it => `
+            <div class="layer-mid" style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+              <span>${escapeHtml(it.name)} (${escapeHtml(it.price)})</span>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="adminRemoveMerch('${it.id}')">Remove</button>
+            </div>
+          `).join(``)}
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+function adminSaveHomepage() {
+  const h = document.getElementById(`adm-headline`);
+  const s = document.getElementById(`adm-sub`);
+  const a = document.getElementById(`adm-ann`);
+  if (h && h.value.trim()) appState.homepageConfig.headline = h.value.trim();
+  if (s && s.value.trim()) appState.homepageConfig.subtitle = s.value.trim();
+  if (a) appState.homepageConfig.announcement = a.value.trim();
+  renderAll();
+  persistState();
+  showToast(`Homepage copy updated.`);
+}
+
+function adminAddPartner() {
+  const name = (document.getElementById(`adm-pname`) || {}).value || ``;
+  const cat = (document.getElementById(`adm-pcat`) || {}).value || `Automotive Parts`;
+  const info = (document.getElementById(`adm-pinfo`) || {}).value || ``;
+  const code = (document.getElementById(`adm-pcode`) || {}).value || ``;
+  if (!name.trim()) { showToast(`Please enter a business name.`); return; }
+  appState.partners.unshift({
+    id: `p_${Date.now()}`,
+    name: name.trim(),
+    category: cat,
+    description: `Admin-verified partner listing.`,
+    discountInfo: info.trim() || `Member Offer`,
+    code: code.trim() || `PENDING`,
+    website: `partner.example.com`,
+    premiumOnly: false
+  });
+  renderAll();
+  persistState();
+  showToast(`Partner listing added to directory.`);
+}
+
+function adminToggleFeatured(vid) {
+  const v = appState.vehicles.find(item => item.id === vid);
+  if (!v) return;
+  v.featured = !v.featured;
+  renderAll();
+  persistState();
+  showToast(v.featured ? `Featured ${v.year} ${v.make} ${v.model}` : `Removed from featured showcase`);
+}
+
+function adminCycleTier(uid) {
+  const u = appState.users.find(item => item.id === uid);
+  if (!u) return;
+  const order = [`free`, `premium`, `founding`];
+  u.tier = order[(order.indexOf(u.tier) + 1) % order.length];
+  renderAll();
+  persistState();
+}
+
+function adminAddCompetition() {
+  const tEl = document.getElementById(`adm-comp-title`);
+  const cEl = document.getElementById(`adm-comp-cat`);
+  if (!tEl || !tEl.value.trim()) { showToast(`Please enter a competition title.`); return; }
+  appState.competitions.unshift({
+    id: `comp_${Date.now()}`,
+    title: tEl.value.trim(),
+    category: (cEl && cEl.value.trim()) || `Open Showcase`,
+    status: `Open for Free Entry`,
+    rules: `Free entry for all registered members. Community vote showcase—no entry fees or cash prizes.`,
+    entries: [],
+    winnerNote: `Free-entry community showcase`
+  });
+  renderAll();
+  persistState();
+  showToast(`Created free-entry competition.`);
+}
+
+function adminToggleCompStatus(cid) {
+  const c = appState.competitions.find(item => item.id === cid);
+  if (!c) return;
+  c.status = c.status === `Completed` ? `Open for Free Entry` : `Completed`;
+  if (c.status === `Completed` && c.entries.length > 0) {
+    const top = c.entries.slice().sort((a, b) => b.votes.length - a.votes.length)[0];
+    const v = appState.vehicles.find(item => item.id === top.vehicleId);
+    if (v) {
+      const owner = getUserById(v.ownerId);
+      c.winnerNote = `Winner: ${owner.username} — ${v.year} ${v.make} ${v.model} (Digital Club Spotlight)`;
+    }
+  }
+  renderAll();
+  persistState();
+}
+
+function adminAddMerch() {
+  const nEl = document.getElementById(`adm-merch-name`);
+  const pEl = document.getElementById(`adm-merch-price`);
+  const cEl = document.getElementById(`adm-merch-cat`);
+  if (!nEl || !nEl.value.trim()) { showToast(`Please enter a product name.`); return; }
+  appState.shopItems.unshift({
+    id: `s_${Date.now()}`,
+    name: nEl.value.trim(),
+    category: cEl ? cEl.value : `Accessories`,
+    price: (pEl && pEl.value.trim()) || `$25.00`,
+    status: `Placeholder — Inventory Pending`
+  });
+  renderAll();
+  persistState();
+  showToast(`Added placeholder merchandise item.`);
+}
+
+function adminRemoveMerch(sid) {
+  appState.shopItems = appState.shopItems.filter(item => item.id !== sid);
+  renderAll();
+  persistState();
+}
+
+// =========================================================================
+// App Initialization & Notebook Shim Hydration
+// =========================================================================
+async function initApp() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(`potholeSurfersState`));
+    if (saved && Array.isArray(saved.vehicles) && Array.isArray(saved.users)) {
+      appState = Object.assign(createDefaultState(), saved);
+    }
+  } catch (e) {
+    // Nothing usable saved yet: start with the sample data
+  }
+  Object.assign(sessionMediaPreviews, appState.media);
+  renderAll();
+}
+
+initApp();
+</script>
+</body>
+</html>
